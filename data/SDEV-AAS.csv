@@ -10,13 +10,14 @@ credit_hours,60
 unscheduled_credit_hours,6
 limited_enrollment_after,
 days_and_times_listed,FALSE
-icons_listed,TRUE
+icons_listed,FALSE
 shrink_to_fit_page,TRUE
 
 [courses]
 code,name,credit_hours,course_length,course_type,preferred_days,preferred_times
 AAIT 110,Artificial Intelligence Essentials,3,,,,
 AAIT 261,AWS AI Practitioner Certification,1,,,,
+COMM 101,Fundamentals of Public Speaking,3,8 Weeks,,,
 //CPIN 239,Systems Analysis and Design,3,,,,
 CPIN 269,Information Technology Project Management,3,,,,
 CPIN 270,Workforce Preparation: Comptia Project + Certification,1,,,,
@@ -27,8 +28,13 @@ CPIN 279,Information Technology Capstone,1,,,,
 //CSCI 202,Data Structures,3,,,,
 //CSCI 210,Database Systems,3,,,,
 DBMS 110,Database Management Systems,3,,,,
+ENGL 111,English Composition,3,8 Weeks,,,
 INFM 109,Informatics Fundamentals,3,,,,
 INFM 209,Informatics and Human-Computer Interaction,3,,,,
+IVYT 115,Student Success - Information Technology,1,8 Weeks,,,
+MATH 135,Finite Math,3,8 Weeks,,,
+PSYC 101,Intro to Psychology,3,8 Weeks,,,
+SCIN 111,Physical Science,3,8 Weeks,,,
 SDEV 120,Computing Logic,3,,,,
 SDEV 140,Introduction to Software Development,3,,,,
 SDEV 143,Version Control and Collaboration,3,,,,
@@ -42,7 +48,7 @@ SDEV 153,Website Development,3,,,,
 //SDEV 220,Software Development Using Python,3,,,,
 //SDEV 230,Software Development using C++,3,,,,
 SDEV 240,Software Development Using C#,3,,,,
-//SDEV 243,Software Resilience and Reliability,1,,,,
+SDEV 243,Software Resilience and Reliability,1,,,,
 SDEV 245,Security and Secure Coding,3,,,,
 //SDEV 248,Advanced Simulation and Game Design,3,,,,
 //SDEV 250,JavaScript/TypeScript for Inter-Process Development,3,,,,
@@ -84,3 +90,4 @@ year,term,code
 [unscheduled]
 code
 CPIN 269
+SDEV 268
