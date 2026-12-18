@@ -1,0 +1,182 @@
+# CSV Schema Migration Plan
+
+## Goal
+
+Replace the current grid-style completion guide CSV with a sectioned CSV that separates program metadata, course information, and sequencing. The JSON produced by `parseCompletionGuide` must stay the same, so `pageBuilder.js` and `upload.js` don't change.
+
+## Problems with the current format
+
+- Fields are found by position: a term label, then the next 12 rows, with each value one column right of its label.
+- Course details and course placement are mixed together. Moving a course means moving a 12×2 block of cells.
+- Empty course slots and empty `Certifications` rows exist only as padding.
+- Labels are repeated in every block, and some have trailing spaces (`Course Length: `).
+- Fields that hold lists need quoting because they use commas between items.
+
+## New schema
+
+One CSV file with three sections, in this order. Each section starts with a marker row (`[program]`, `[courses]` or `[schedule]` in column A). The row after the marker is the section's header row. Blank rows are ignored anywhere. All cells are trimmed.
+
+Fields that hold lists use `;` between items, so they never need quoting.
+
+### `[program]`
+
+Rows of field and value. Header: `field,value`.
+
+| field | maps to JSON key | notes |
+|---|---|---|
+| `program_name` | `program_name` | required |
+| `degree_type` | `degree_type` | required |
+| `program_start` | `program_start` | `Fall` or `Spring`; optional |
+| `program_track` | `different_start_or_program_track` | optional |
+| `days_and_times_listed` | `days_and_times_listed` | required; `TRUE` or `FALSE`, converted to a boolean |
+| `years_valid` | `years_valid` | optional |
+
+### `[courses]`
+
+One row per course. A course appears at most once per guide, so recommended scheduling details (preferred days, times and modality) live here rather than in the schedule.
+
+| column | maps to JSON key | type |
+|---|---|---|
+| `code` | `class_code` | string; unique, required |
+| `name` | `course_name` | string; required |
+| `credit_hours` | `credit_hours` | integer |
+| `course_length` | `course_length` | string |
+| `course_type` | `course_type` | list |
+| `preferred_days` | `preferred_days` | list |
+| `preferred_times` | `preferred_times` | string |
+| `preferred_modality` | `preferred_modality` | string |
+| `modalities_offered` | `modalities_offered` | list |
+| `other_sections_offered` | `other_sections_offered` | string |
+| `offered_another_semester` | `offered_another_semester` | list |
+| `notes` | `notes` | string |
+
+Empty cells are left out of the course object, which matches current behavior.
+
+### `[schedule]`
+
+Sequencing only. Header: `year,term,kind,value`.
+
+| column | values |
+|---|---|
+| `year` | positive integer (`1`, `2`, …) |
+| `term` | `Fall 1`, `Fall 2`, `Spring 1`, `Spring 2` or `Summer` |
+| `kind` | `course`, `certification` or `limited_enrollment` |
+| `value` | for `course`, a `code` from `[courses]`; for `certification`, the display name; for `limited_enrollment`, `TRUE`/`FALSE` |
+
+Row order is display order within a term.
+
+### Example (abbreviated)
+
+```
+[program]
+field,value
+program_name,Software Development
+program_start,Fall
+program_track,Web Developer Track
+degree_type,AAS
+days_and_times_listed,FALSE
+years_valid,2027-2028
+
+[courses]
+code,name,credit_hours,course_length,course_type,preferred_days,preferred_times,preferred_modality,modalities_offered,other_sections_offered,offered_another_semester,notes
+IVYT 115,Student Success - Information Technology,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:00pm - 8:45pm,Hybrid,Online,Yes,Fall 1;Fall 2;Spring 1;Spring 2;Summer,
+
+[schedule]
+year,term,kind,value
+1,Fall 1,course,IVYT 115
+1,Fall 1,course,SDEV 120
+2,Spring 2,certification,Associate of Applied Science (60 Credit Hours)
+```
+
+## JSON output contract (unchanged)
+
+```
+{
+  program_name, degree_type, program_start,
+  different_start_or_program_track, days_and_times_listed, years_valid,
+  "Year 1": {
+    "Fall 1": [
+      { type: "course", class_code, course_name, credit_hours, ... },
+      { type: "certification", name },
+      { type: "limited_enrollment", enabled: true }
+    ],
+    ...
+  },
+  ...
+}
+```
+
+Rules to keep:
+
+- Year keys are `"Year N"`, built from the `year` column.
+- Years and terms appear in the order they first show up in `[schedule]`. The current format uses file order, and `pageBuilder.js` renders in insertion order.
+- `limited_enrollment` items are only included when the value is `TRUE`, as today.
+- `credit_hours` is converted to an integer. Anything that isn't a whole number is rejected (see step 5).
+
+## Migration steps
+
+### 1. Write the format spec for users
+
+Add a short user-facing reference (`docs/csv-schema-migration/format.md`, later moved to a permanent location) covering the three sections, the `;` list delimiter, the allowed values for every fixed-list column, and a full example. Non-technical users will eventually edit these files, so use plain language and avoid JSON.
+
+### 2. Convert the existing data
+
+Convert `data/SDEV-AAS.csv` to the new format as `data/SDEV-AAS.v2.csv`. Copy values exactly, including the existing typo "Software Resilince and Reliability" and the order of semesters in `offered_another_semester`, so the parity check in step 4 gives an exact match. Fix data issues in a separate change afterward.
+
+There's only one data file, so convert it by hand. If more legacy files show up before the cutover, write a one-off converter that runs the legacy parser and writes the new format.
+
+### 3. Update the parser (`scripts/convert.js`)
+
+- Keep the existing `parseCsv` tokenizer.
+- Add a section splitter. Walk the rows, start a new section at each `[name]` marker, treat the next non-blank row as that section's header, and collect the rows after it as records (header name → cell value).
+- Build the program fields from `[program]` using the mapping above.
+- Build a course lookup by `code` from `[courses]`, splitting list fields on `;` and converting `credit_hours`.
+- Walk `[schedule]` in order, creating `"Year N"` and term entries as needed, and add the course, certification or limited-enrollment items.
+- Detect the format. If the file has a `[program]` marker, use the new parser. Otherwise fall back to the legacy parser. Keep the legacy code path, renamed (for example `parseLegacyCompletionGuide`), until the cutover in step 6.
+
+### 4. Check that output matches
+
+Run the legacy parser on `data/SDEV-AAS.csv` and the new parser on `data/SDEV-AAS.v2.csv`, and deep-compare the JSON. They must be identical, including key order for years and terms. Then render both through `guide.html` and compare visually, including print preview.
+
+### 5. Report errors in user terms
+
+Users will see these errors, so each message should name the section and row, and say what was expected. For example: `Schedule row 14: course "SDEV 2555" is not listed in [courses]` or `Courses row 3, preferred_days: "Mon" is not a valid day. Use the full day name, e.g. "Monday".`
+
+Validation is strict. Values that must come from a fixed list have to match it exactly, including capitalization (`TRUE`, not `True`; `Fall 1`, not `Fall1`). The only leniency is trimming spaces at the start and end of a cell or list item, since those are invisible to users. Collect all errors in a single pass rather than stopping at the first one, so users can fix everything at once. Allowed values are listed in `format.md`.
+
+Errors (stop and show the list):
+
+- A `[program]`, `[courses]` or `[schedule]` section is missing or out of order.
+- A section has unknown, missing or duplicate header columns.
+- A required value is missing (`program_name`, `degree_type`, `days_and_times_listed`, a course `code` or `name`).
+- A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `term`, `kind`, `course_type`, `preferred_days`, `preferred_modality`, `modalities_offered`, `other_sections_offered`, `offered_another_semester`, `limited_enrollment` value).
+- `year` or `credit_hours` isn't a whole number.
+- Two `[courses]` rows share the same `code`.
+- A schedule `course` refers to a code that isn't in `[courses]`.
+- The same course is scheduled more than once.
+
+Warnings (show, but continue rendering):
+
+- A course in `[courses]` is never scheduled.
+
+Making `days_and_times_listed` required replaces the current check in `pageBuilder.js`, which never fires because of `!daysAndTimesListed === null`.
+
+The parser currently returns only data. It will also need to return a list of errors and warnings that `upload.js` can display before going to `guide.html`. This is the one expected change in `upload.js`.
+
+### 6. Cutover
+
+- Replace `data/SDEV-AAS.csv` with the converted file and delete the `.v2` copy.
+- Remove the legacy parser and the format detection.
+- Update any upload page text or sample links so they point to the new format.
+
+## Out of scope
+
+- An Excel workbook template with per-sheet data validation. This is the likely next step for non-technical users, and the schema above maps directly onto one sheet per section.
+- An in-app editing form.
+- Cleaning up data (typos, normalizing semester order).
+
+## Open questions
+
+- Confirm the complete allowed lists for `preferred_modality`, `modalities_offered` and `course_type`. The lists in `format.md` only include values seen in the current data plus the badge types in `pageBuilder.js`.
+- Where should the user-facing format reference live permanently: in the repo, on the upload page, or both?
