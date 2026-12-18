@@ -17,8 +17,18 @@ const program_field_map = {
     "days_and_times_listed": "days_and_times_listed",
     "years_valid": "years_valid",
     "degree_description": "degree_description",
-    "credit_hours": "credit_hours"
+    "credit_hours": "credit_hours",
+    "limited_enrollment_after": null
 }
+
+// the guide prints Fall 1 and Fall 2 as one Fall block, so the notice is placed by season
+const season_terms = {
+    "Fall": ["Fall 1", "Fall 2"],
+    "Spring": ["Spring 1", "Spring 2"],
+    "Summer": ["Summer"]
+}
+
+const season_lookup = lookup(Object.keys(season_terms));
 
 const course_column_map = {
     "code": "class_code",
@@ -46,7 +56,7 @@ const section_labels = {
 const section_columns = {
     "program": ["field", "value"],
     "courses": Object.keys(course_column_map),
-    "schedule": ["year", "term", "kind", "value"]
+    "schedule": ["year", "term", "code"]
 }
 
 const section_column_lookups = Object.fromEntries(
@@ -65,8 +75,7 @@ const allowed_values = {
     "days_and_times_listed": true_false,
     "course_type": lookup(["Core Course", "General Education", "Elective", "Pre-Requisite", "Dual Credit"]),
     "preferred_days": lookup(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]),
-    "term": lookup(terms),
-    "kind": lookup(["course", "limited_enrollment"])
+    "term": lookup(terms)
 }
 
 // ignores case, spaces, hyphens and underscores so "fall1" matches "Fall 1"
@@ -291,6 +300,7 @@ function parseSectionedCompletionGuide(rows) {
     const result = {};
     const seenFields = new Set();
     const providedFields = new Set();
+    let limitedEnrollment = null;
 
     for (const record of records("program")) {
         const where = `Program row ${record.row}`;
@@ -316,6 +326,18 @@ function parseSectionedCompletionGuide(rows) {
             continue;
         }
         providedFields.add(field);
+
+        if (field === "limited_enrollment_after") {
+            const match = normalize(rawValue).match(/^(?:year)?([1-9]\d*)([a-z]+)$/);
+            const season = match && season_lookup.get(match[2]);
+
+            if (season) {
+                limitedEnrollment = { year: match[1], season, where, rawValue };
+            } else {
+                errors.push(`${where}, limited_enrollment_after: "${rawValue}" should be a year and season, like "Year 1 Fall". Seasons are: ${Object.keys(season_terms).join(", ")}.`);
+            }
+            continue;
+        }
 
         const value = canonicalValue(field, rawValue, where, errors);
         if (value === null) {
@@ -408,8 +430,7 @@ function parseSectionedCompletionGuide(rows) {
         const where = `Schedule row ${record.row}`;
         const year = record.values.year ?? "";
         const rawTerm = record.values.term ?? "";
-        const rawKind = record.values.kind ?? "";
-        const value = record.values.value ?? "";
+        const code = record.values.code ?? "";
         let valid = true;
 
         if (!year) {
@@ -420,22 +441,19 @@ function parseSectionedCompletionGuide(rows) {
             valid = false;
         }
 
-        const [term, kind] = [["term", rawTerm], ["kind", rawKind]].map(([column, columnValue]) => {
-            if (!columnValue) {
-                errors.push(`${where}: ${column} is required.`);
-                valid = false;
-                return null;
-            }
-
-            const canonical = canonicalValue(column, columnValue, where, errors);
-            if (canonical === null) {
+        let term = null;
+        if (!rawTerm) {
+            errors.push(`${where}: term is required.`);
+            valid = false;
+        } else {
+            term = canonicalValue("term", rawTerm, where, errors);
+            if (term === null) {
                 valid = false;
             }
-            return canonical;
-        });
+        }
 
-        if (!value) {
-            errors.push(`${where}: value is required.`);
+        if (!code) {
+            errors.push(`${where}: code is required.`);
             valid = false;
         }
 
@@ -443,48 +461,39 @@ function parseSectionedCompletionGuide(rows) {
             continue;
         }
 
-        let item = null;
+        const codeKey = normalize(code);
 
-        if (kind === "course") {
-            const codeKey = normalize(value);
-
-            if (!courses.has(codeKey)) {
-                errors.push(`${where}: course "${value}" is not listed in [courses].`);
-                continue;
-            }
-            if (scheduledRows.has(codeKey)) {
-                errors.push(`${where}: course "${value}" is already scheduled on row ${scheduledRows.get(codeKey)}.`);
-                continue;
-            }
-            scheduledRows.set(codeKey, record.row);
-
-            item = {
-                type: "course",
-                ...courses.get(codeKey)
-            };
-        } else if (kind === "limited_enrollment") {
-            const enabled = true_false.get(normalize(value));
-
-            if (enabled === undefined) {
-                errors.push(`${where}, value: "${value}" is not allowed for limited_enrollment. Use one of: TRUE, FALSE.`);
-                continue;
-            }
-
-            // only add if it is true, so that it doesn't increase the size of the semester object
-            if (enabled === "TRUE") {
-                item = {
-                    type: "limited_enrollment",
-                    enabled: true
-                };
-            }
+        if (!courses.has(codeKey)) {
+            errors.push(`${where}: course "${code}" is not listed in [courses].`);
+            continue;
         }
+        if (scheduledRows.has(codeKey)) {
+            errors.push(`${where}: course "${code}" is already scheduled on row ${scheduledRows.get(codeKey)}.`);
+            continue;
+        }
+        scheduledRows.set(codeKey, record.row);
 
         const yearKey = `Year ${year}`;
         result[yearKey] ??= {};
         result[yearKey][term] ??= [];
+        result[yearKey][term].push({
+            type: "course",
+            ...courses.get(codeKey)
+        });
+    }
 
-        if (item) {
-            result[yearKey][term].push(item);
+    if (limitedEnrollment) {
+        const { year, season, where, rawValue } = limitedEnrollment;
+        const yearTerms = result[`Year ${year}`] ?? {};
+        const lastTerm = season_terms[season].findLast((term) => term in yearTerms);
+
+        if (lastTerm) {
+            yearTerms[lastTerm].push({
+                type: "limited_enrollment",
+                enabled: true
+            });
+        } else {
+            errors.push(`${where}, limited_enrollment_after: no courses are scheduled in "${rawValue}", so there's nowhere to show the notice.`);
         }
     }
 

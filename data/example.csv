@@ -8,6 +8,7 @@ program_track,Web Developer Track
 years_valid,2027-2028
 degree_description,Associate of Applied Science
 credit_hours,60
+limited_enrollment_after,
 
 [courses]
 code,name,credit_hours,course_length,course_type,preferred_days,preferred_times
@@ -34,26 +35,26 @@ CPIN 279,Information Technology Capstone,1,8 Weeks,Core Course,Monday;Wednesday,
 SDEV 265,Systems/Software Analysis and Projects,3,8 Weeks,Core Course,Tuesday;Thursday,6:00pm - 8:45pm
 
 [schedule]
-year,term,kind,value
-1,Fall 1,course,IVYT 115
-1,Fall 1,course,SDEV 120
-1,Fall 1,course,INFM 109
-1,Fall 2,course,SVAD 150
-1,Fall 2,course,SDEV 140
-1,Fall 2,course,DBMS 110
-1,Spring 1,course,SDEV 153
-1,Spring 1,course,SDEV 143
-1,Spring 1,course,AAIT 110
-1,Spring 2,course,SDEV 255
-1,Spring 2,course,ENGL 111
-1,Summer,course,PSYC 101
-1,Summer,course,COMM 101
-2,Fall 1,course,SCIN 111
-2,Fall 1,course,SDEV 240
-2,Fall 2,course,SDEV 257
-2,Fall 2,course,MATH 135
-2,Spring 1,course,SDEV 243
-2,Spring 1,course,CPIN 269
-2,Spring 2,course,CPIN 279
-2,Spring 2,course,SDEV 265
-any,any,course,TEST 111
+year,term,code
+1,Fall 1,IVYT 115
+1,Fall 1,SDEV 120
+1,Fall 1,INFM 109
+1,Fall 2,SVAD 150
+1,Fall 2,SDEV 140
+1,Fall 2,DBMS 110
+1,Spring 1,SDEV 153
+1,Spring 1,SDEV 143
+1,Spring 1,AAIT 110
+1,Spring 2,SDEV 255
+1,Spring 2,ENGL 111
+1,Summer,PSYC 101
+1,Summer,COMM 101
+2,Fall 1,SCIN 111
+2,Fall 1,SDEV 240
+2,Fall 2,SDEV 257
+2,Fall 2,MATH 135
+2,Spring 1,SDEV 243
+2,Spring 1,CPIN 269
+2,Spring 2,CPIN 279
+2,Spring 2,SDEV 265
+any,any,TEST 111

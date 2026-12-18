@@ -29,11 +29,14 @@ program_track,Web Developer Track
 years_valid,2027-2028
 degree_description,Associate of Applied Science
 credit_hours,60
+limited_enrollment_after,Year 1 Fall
 ```
 
 `program_name`, `degree_type` and `days_and_times_listed` are required. Leave the others blank if you don't need them.
 
 `degree_description` and `credit_hours` fill the box at the bottom of the guide, for example "Associate of Applied Science (60 Credit Hours)". `credit_hours` must be a whole number and needs a `degree_description`.
+
+`limited_enrollment_after` adds a red notice telling students to finish or be enrolled in the courses above it before registering for programmatic courses. Give a year and season, like `Year 1 Fall`, and the notice prints under that season's courses. Leave it blank for no notice.
 
 **`[courses]`**: every course in the program, one per row. Include electives even if they aren't in the schedule.
 
@@ -49,11 +52,11 @@ Only `code` and `name` are required.
 
 ```
 [schedule]
-year,term,kind,value
-1,Fall 1,course,SDEV 120
+year,term,code
+1,Fall 1,SDEV 120
 ```
 
-`kind` is `course` (`value` is a course code from `[courses]`) or `limited_enrollment` (`value` is `TRUE`).
+`code` must match a course in `[courses]`.
 
 ## Choices
 
@@ -63,7 +66,8 @@ year,term,kind,value
 | `course_type`                                 | Core Course, General Education, Elective, Pre-Requisite, Dual Credit |
 | `preferred_days`                              | Monday through Sunday, spelled out                                   |
 | `program_start`                               | Fall, Spring                                                         |
-| `days_and_times_listed`, `limited_enrollment` | TRUE, FALSE                                                          |
+| `days_and_times_listed`                       | TRUE, FALSE                                                          |
+| `limited_enrollment_after`                    | Year, then Fall, Spring or Summer (e.g. Year 1 Fall)                 |
 
 ## Tips
 

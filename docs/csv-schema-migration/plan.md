@@ -22,16 +22,17 @@ Fields that hold lists use `;` between items, so they never need quoting.
 
 Rows of field and value. Header: `field,value`.
 
-| field                   | maps to JSON key                   | notes                                               |
-| ----------------------- | ---------------------------------- | --------------------------------------------------- |
-| `program_name`          | `program_name`                     | required                                            |
-| `degree_type`           | `degree_type`                      | required                                            |
-| `program_start`         | `program_start`                    | `Fall` or `Spring`; optional                        |
-| `program_track`         | `different_start_or_program_track` | optional                                            |
-| `days_and_times_listed` | `days_and_times_listed`            | required; `TRUE` or `FALSE`, converted to a boolean |
-| `years_valid`           | `years_valid`                      | optional                                            |
-| `degree_description`    | `degree_description`               | optional; text of the box at the bottom of the guide |
-| `credit_hours`          | `credit_hours`                     | optional integer; needs `degree_description`        |
+| field                      | maps to JSON key                                               | notes                                                |
+| -------------------------- | -------------------------------------------------------------- | ---------------------------------------------------- |
+| `program_name`             | `program_name`                                                 | required                                             |
+| `degree_type`              | `degree_type`                                                  | required                                             |
+| `program_start`            | `program_start`                                                | `Fall` or `Spring`; optional                         |
+| `program_track`            | `different_start_or_program_track`                             | optional                                             |
+| `days_and_times_listed`    | `days_and_times_listed`                                        | required; `TRUE` or `FALSE`, converted to a boolean  |
+| `years_valid`              | `years_valid`                                                  | optional                                             |
+| `degree_description`       | `degree_description`                                           | optional; text of the box at the bottom of the guide |
+| `credit_hours`             | `credit_hours`                                                 | optional integer; needs `degree_description`         |
+| `limited_enrollment_after` | `limited_enrollment` item in that season's last scheduled term | optional; year and season, e.g. `Year 1 Fall`        |
 
 ### `[courses]`
 
@@ -53,14 +54,13 @@ Empty cells are left out of the course object, which matches current behavior.
 
 ### `[schedule]`
 
-Sequencing only. Header: `year,term,kind,value`.
+Course sequencing only. Header: `year,term,code`.
 
-| column  | values                                                                                                                   |
-| ------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `year`  | positive integer (`1`, `2`, …)                                                                                           |
-| `term`  | `Fall 1`, `Fall 2`, `Spring 1`, `Spring 2` or `Summer`                                                                   |
-| `kind`  | `course` or `limited_enrollment`                                                                                         |
-| `value` | for `course`, a `code` from `[courses]`; for `limited_enrollment`, `TRUE`/`FALSE`                                        |
+| column | values                                                 |
+| ------ | ------------------------------------------------------ |
+| `year` | positive integer (`1`, `2`, …)                         |
+| `term` | `Fall 1`, `Fall 2`, `Spring 1`, `Spring 2` or `Summer` |
+| `code` | a `code` from `[courses]`                              |
 
 Row order is display order within a term.
 
@@ -84,9 +84,9 @@ IVYT 115,Student Success - Information Technology,1,8 Weeks,Core Course,Monday;W
 SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:00pm - 8:45pm
 
 [schedule]
-year,term,kind,value
-1,Fall 1,course,IVYT 115
-1,Fall 1,course,SDEV 120
+year,term,code
+1,Fall 1,IVYT 115
+1,Fall 1,SDEV 120
 ```
 
 ## JSON output contract (unchanged)
@@ -111,7 +111,7 @@ Rules to keep:
 
 - Year keys are `"Year N"`, built from the `year` column.
 - Years and terms appear in the order they first show up in `[schedule]`. The current format uses file order, and `pageBuilder.js` renders in insertion order.
-- `limited_enrollment` items are only included when the value is `TRUE`, as today.
+- A `limited_enrollment` item is added only when `limited_enrollment_after` is set. It goes at the end of the last scheduled term in that season (for example `Fall 2`, or `Fall 1` if there's no `Fall 2`), because the guide prints both halves of a season as one block.
 - `credit_hours` is converted to an integer. Anything that isn't a whole number is rejected (see step 5).
 
 ## Migration steps
@@ -150,7 +150,8 @@ Errors (stop and show the list):
 - A `[program]`, `[courses]` or `[schedule]` section is missing or out of order.
 - A section has unknown, missing or duplicate header columns.
 - A required value is missing (`program_name`, `degree_type`, `days_and_times_listed`, a course `code` or `name`).
-- A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `term`, `kind`, `course_type`, `preferred_days`, `limited_enrollment` value).
+- A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `term`, `course_type`, `preferred_days`, `limited_enrollment_after`).
+- `limited_enrollment_after` names a season with no scheduled courses.
 - `year` or `credit_hours` isn't a whole number.
 - Two `[courses]` rows share the same `code`.
 - A schedule `course` refers to a code that isn't in `[courses]`.
@@ -178,15 +179,22 @@ Review the "guide.html" file. Not sure what this was doing or if it's really eve
 
 Done: the degree box at the bottom of the guide was a `certification` row in `[schedule]` (`2,Spring 2,certification,Associate of Applied Science (60 Credit Hours)`), but year and term never mattered for it. It now comes from two `[program]` fields, `degree_description` and `credit_hours`, and `pageBuilder.js` builds the "(60 Credit Hours)" text and renders the box once after all semesters. `certification` is no longer a schedule `kind`, and the `certification` item is gone from the JSON.
 
+Done: `limited_enrollment` rows also moved out of `[schedule]`, into a `[program]` field, `limited_enrollment_after` (e.g. `Year 1 Fall`). `[schedule]` is now just `year,term,code`, with no `kind` or `value` columns. The JSON and `pageBuilder.js` are unchanged.
+
 ### 6.5.6 Add a way to add courses that can be slotted into any slot (no preferred term)
 
 Possible format:
 
 ```
-any,any,course,TEST 111
+any,any,TEST 111
 ```
 
 ### 6.6 Add option to hide icons row / inline badges
+
+### 6.7 Add image in the readme showig the rendered file.
+
+Use the icons option.
+Don't use the dates option.
 
 ### 7. Port all AAS courses from other planning program
 
