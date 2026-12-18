@@ -2,7 +2,7 @@
 
 Turns a spreadsheet of courses into a printable program completion guide.
 
-**Open the app: <https://jfaith13-ivy.github.io/Ivy-Tech-Sellersburg-Completion-Guides-Scripting/>**
+**Open the app: <https://mpjovanovich.github.io/ivy-tech-program-completion-guide-builder/>**
 
 ## How to use it
 
@@ -85,16 +85,16 @@ Each `code` must match a course in `[courses]`, and a course can't be both sched
 
 ## Choices
 
-| column                                        | choices                                                              |
-| --------------------------------------------- | -------------------------------------------------------------------- |
-| `year`                                        | 1, 2, …                                                              |
-| `term`                                        | Fall 1, Fall 2, Spring 1, Spring 2, Summer                           |
-| `course_type`                                 | Core Course, General Education, Elective, Pre-Requisite, Dual Credit |
-| `preferred_days`                              | Monday through Sunday, spelled out                                   |
-| `program_start`                               | Fall, Spring                                                         |
-| `days_and_times_listed`                       | TRUE, FALSE                                                          |
-| `icons_listed`                                | TRUE, FALSE                                                          |
-| `limited_enrollment_after`                    | Year, then Fall, Spring or Summer (e.g. Year 1 Fall)                 |
+| column                     | choices                                                              |
+| -------------------------- | -------------------------------------------------------------------- |
+| `year`                     | 1, 2, …                                                              |
+| `term`                     | Fall 1, Fall 2, Spring 1, Spring 2, Summer                           |
+| `course_type`              | Core Course, General Education, Elective, Pre-Requisite, Dual Credit |
+| `preferred_days`           | Monday through Sunday, spelled out                                   |
+| `program_start`            | Fall, Spring                                                         |
+| `days_and_times_listed`    | TRUE, FALSE                                                          |
+| `icons_listed`             | TRUE, FALSE                                                          |
+| `limited_enrollment_after` | Year, then Fall, Spring or Summer (e.g. Year 1 Fall)                 |
 
 ## Tips
 
