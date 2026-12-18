@@ -2,15 +2,17 @@
 
 Turns a spreadsheet of courses into a printable program completion guide.
 
+**Open the app: <https://jfaith13-ivy.github.io/Ivy-Tech-Sellersburg-Completion-Guides-Scripting/>**
+
 ## How to use it
 
-<!-- 1. Copy `data/SDEV-AAS.csv` and open it in Excel or Google Sheets. -->
-
-1. Copy `data/example.csv` and open it in Excel or Google Sheets.
+1. Download [`data/example.csv`](data/example.csv) and open it in Excel or Google Sheets.
 2. Edit it for your program (see below).
 3. Save or download it as **CSV**.
-4. Upload it on the site. If anything needs fixing, you'll see a list of what and where.
-5. Click **Print** to save as PDF or print.
+4. Drop the file on the app, or click to choose it. If anything needs fixing, you'll see a list of every problem and the row it's on. Fix them and upload again.
+5. Click the printer button to print or save as PDF. The guide shrinks to fit one letter-size page, and the PDF is named after the program.
+
+Your file stays on your computer. Nothing is uploaded to a server.
 
 ## What goes in the file
 
@@ -36,6 +38,10 @@ limited_enrollment_after,Year 1 Fall
 
 `program_name`, `degree_type` and `days_and_times_listed` are required. Leave the others blank if you don't need them.
 
+`program_start` and `program_track` print next to "Completion Guide" under the title, for example "Fall Start" and "Web Developer Track". `years_valid` prints at the end of the footer.
+
+`days_and_times_listed` controls the column with each course's `preferred_days` and `preferred_times`. Use `TRUE` to show it, or `FALSE` to hide it and leave more room for course names.
+
 `icons_listed` controls the icon row at the top of the guide and the icons on the right of each course. Use `TRUE` to show them, or `FALSE` to hide them. Leave it blank to show them.
 
 `degree_description` and `credit_hours` fill the box at the bottom of the guide, for example "Associate of Applied Science (60 Credit Hours)". `credit_hours` must be a whole number and needs a `degree_description`.
@@ -54,7 +60,9 @@ SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:
 
 Only `code` and `name` are required.
 
-**`[schedule]`**: what goes in each term, in the order it should print.
+`course_type` sets the icons on each course row. Pre-Requisite, Elective, General Education and Dual Credit each have an icon; Core Course has none. The icon key at the top of the guide only lists the icons that are used.
+
+**`[schedule]`**: what goes in each term, in the order it should print. Fall 1 and Fall 2 print together as one Fall block, and the same goes for Spring.
 
 ```
 [schedule]
@@ -91,6 +99,6 @@ Each `code` must match a course in `[courses]`, and a course can't be both sched
 ## Tips
 
 - To list more than one choice, separate them with a semicolon: `Monday;Wednesday`.
-- Capital letters and spaces don't matter: `fall1` works for `Fall 1`.
+- Capital letters, spaces, hyphens and underscores don't matter: `fall1` works for `Fall 1`, and `sdev120` works for `SDEV 120`.
 - Blank rows are fine.
 - Each course can only appear once in `[courses]`, and once in either `[schedule]` or `[unscheduled]`.

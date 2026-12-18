@@ -210,11 +210,13 @@ Done: selection-bucket courses live in an optional `[unscheduled]` section (`cod
 
 Done: `[program]` field `icons_listed` (`TRUE` or `FALSE`). `FALSE` hides the icon legend at the top of the guide and the badges on the right of each course row. Blank or omitted keeps the icons, which is the previous default.
 
-### 6.6.5 Figure out what limited_enrollment_after is being used for.
+### 6.6.6 Update README to reflect changes made
 
-Still have no idea how limited_enrollment_after is being used. It's in the [program] section but has no value.
+Refer to this plan and functionality. There is probably missing documentation. Keep it brief - users can always ask.
 
-I know that this creates a footer at the bottom of the term block, but don't know more than that. This seems to be controlled by the dates option - are there ideas being conflated? Do we need more granular options?
+Also add link to running GH pages application.
+
+Done: added the app link, upload and print behavior, and what `program_start`, `program_track`, `years_valid`, `days_and_times_listed` and `course_type` change on the guide.
 
 ### 6.7 Add rendered examples.
 
