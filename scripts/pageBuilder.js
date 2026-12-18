@@ -53,6 +53,8 @@ function buildPage() {
         setYearsValid(data.years_valid);
 
         const daysAndTimesListed = data.days_and_times_listed
+        // blank or missing keeps the current default of showing icons
+        const iconsListed = data.icons_listed !== false;
         let maxBadgeLength = 0;
 
         for (const [yearKey, yearValue] of Object.entries(data)) {
@@ -87,8 +89,8 @@ function buildPage() {
                         addTableData(row, buildTextSpan(course.credit_hours + " Credits"));
                         addTableData(row, buildTextSpan(parseDayTime(course.preferred_days, course.preferred_times)), daysAndTimesListed);
                         addTableData(row, buildTextSpan(course.course_length));
-                        const badges = buildBadges(course.course_type);
-                        addTableData(row, badges);
+                        const badges = iconsListed ? buildBadges(course.course_type) : buildBadges(null);
+                        addTableData(row, badges, iconsListed);
                         if (badges.children.length > maxBadgeLength) {
                             maxBadgeLength = badges.children.length;
                         }

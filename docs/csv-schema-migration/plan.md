@@ -22,17 +22,18 @@ Fields that hold lists use `;` between items, so they never need quoting.
 
 Rows of field and value. Header: `field,value`.
 
-| field                      | maps to JSON key                                               | notes                                                |
-| -------------------------- | -------------------------------------------------------------- | ---------------------------------------------------- |
-| `program_name`             | `program_name`                                                 | required                                             |
-| `degree_type`              | `degree_type`                                                  | required                                             |
-| `program_start`            | `program_start`                                                | `Fall` or `Spring`; optional                         |
-| `program_track`            | `different_start_or_program_track`                             | optional                                             |
-| `days_and_times_listed`    | `days_and_times_listed`                                        | required; `TRUE` or `FALSE`, converted to a boolean  |
-| `years_valid`              | `years_valid`                                                  | optional                                             |
-| `degree_description`       | `degree_description`                                           | optional; text of the box at the bottom of the guide |
-| `credit_hours`             | `credit_hours`                                                 | optional integer; needs `degree_description`         |
-| `limited_enrollment_after` | `limited_enrollment` item in that season's last scheduled term | optional; year and season, e.g. `Year 1 Fall`        |
+| field                      | maps to JSON key                                               | notes                                                                  |
+| -------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `program_name`             | `program_name`                                                 | required                                                               |
+| `degree_type`              | `degree_type`                                                  | required                                                               |
+| `program_start`            | `program_start`                                                | `Fall` or `Spring`; optional                                           |
+| `program_track`            | `different_start_or_program_track`                             | optional                                                               |
+| `days_and_times_listed`    | `days_and_times_listed`                                        | required; `TRUE` or `FALSE`, converted to a boolean                    |
+| `icons_listed`             | `icons_listed`                                                 | optional; `TRUE` or `FALSE`, converted to a boolean. Blank shows icons |
+| `years_valid`              | `years_valid`                                                  | optional                                                               |
+| `degree_description`       | `degree_description`                                           | optional; text of the box at the bottom of the guide                   |
+| `credit_hours`             | `credit_hours`                                                 | optional integer; needs `degree_description`                           |
+| `limited_enrollment_after` | `limited_enrollment` item in that season's last scheduled term | optional; year and season, e.g. `Year 1 Fall`                          |
 
 ### `[courses]`
 
@@ -74,6 +75,7 @@ program_start,Fall
 program_track,Web Developer Track
 degree_type,AAS
 days_and_times_listed,FALSE
+icons_listed,TRUE
 years_valid,2027-2028
 degree_description,Associate of Applied Science
 credit_hours,60
@@ -94,7 +96,7 @@ year,term,code
 ```
 {
   program_name, degree_type, program_start,
-  different_start_or_program_track, days_and_times_listed, years_valid,
+  different_start_or_program_track, days_and_times_listed, icons_listed, years_valid,
   degree_description, credit_hours,
   "Year 1": {
     "Fall 1": [
@@ -150,7 +152,7 @@ Errors (stop and show the list):
 - A `[program]`, `[courses]` or `[schedule]` section is missing or out of order.
 - A section has unknown, missing or duplicate header columns.
 - A required value is missing (`program_name`, `degree_type`, `days_and_times_listed`, a course `code` or `name`).
-- A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `term`, `course_type`, `preferred_days`, `limited_enrollment_after`).
+- A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `icons_listed`, `term`, `course_type`, `preferred_days`, `limited_enrollment_after`).
 - `limited_enrollment_after` names a season with no scheduled courses.
 - `year` or `credit_hours` isn't a whole number.
 - Two `[courses]` rows share the same `code`.
@@ -191,10 +193,17 @@ any,any,TEST 111
 
 ### 6.6 Add option to hide icons row / inline badges
 
-### 6.7 Add image in the readme showig the rendered file.
+Done: `[program]` field `icons_listed` (`TRUE` or `FALSE`). `FALSE` hides the icon legend at the top of the guide and the badges on the right of each course row. Blank or omitted keeps the icons, which is the previous default.
 
-Use the icons option.
-Don't use the dates option.
+### 6.7 Add rendered examples.
+
+Have full rendered PDFs in the docs folder. Link to this. Make sure examples have clear names indicating options:
+
+- `full`
+- `no-icons`
+- `no-dates`
+
+Really the date option is not preferred. Maybe it'd be good to show an example image in the readme showing the rendered file without dates, so that it doesn't look as cluttered.
 
 ### 7. Port all AAS courses from other planning program
 

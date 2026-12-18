@@ -3,6 +3,7 @@ field,value
 program_name,Software Development
 degree_type,AAS
 days_and_times_listed,FALSE
+icons_listed,TRUE
 program_start,Fall
 program_track,Web Developer Track
 years_valid,2027-2028

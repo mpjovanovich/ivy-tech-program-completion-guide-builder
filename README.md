@@ -24,6 +24,7 @@ field,value
 program_name,Software Development
 degree_type,AAS
 days_and_times_listed,FALSE
+icons_listed,TRUE
 program_start,Fall
 program_track,Web Developer Track
 years_valid,2027-2028
@@ -33,6 +34,8 @@ limited_enrollment_after,Year 1 Fall
 ```
 
 `program_name`, `degree_type` and `days_and_times_listed` are required. Leave the others blank if you don't need them.
+
+`icons_listed` controls the icon row at the top of the guide and the icons on the right of each course. Use `TRUE` to show them, or `FALSE` to hide them. Leave it blank to show them.
 
 `degree_description` and `credit_hours` fill the box at the bottom of the guide, for example "Associate of Applied Science (60 Credit Hours)". `credit_hours` must be a whole number and needs a `degree_description`.
 
@@ -67,6 +70,7 @@ year,term,code
 | `preferred_days`                              | Monday through Sunday, spelled out                                   |
 | `program_start`                               | Fall, Spring                                                         |
 | `days_and_times_listed`                       | TRUE, FALSE                                                          |
+| `icons_listed`                                | TRUE, FALSE                                                          |
 | `limited_enrollment_after`                    | Year, then Fall, Spring or Summer (e.g. Year 1 Fall)                 |
 
 ## Tips
