@@ -1,0 +1,86 @@
+[program]
+field,value
+program_name,Software Development
+degree_type,AAS
+program_start,Fall
+program_track,Web Developer Track
+years_valid,2027-2028
+degree_description,Associate of Applied Science
+credit_hours,60
+unscheduled_credit_hours,6
+limited_enrollment_after,
+days_and_times_listed,FALSE
+icons_listed,TRUE
+shrink_to_fit_page,TRUE
+
+[courses]
+code,name,credit_hours,course_length,course_type,preferred_days,preferred_times
+AAIT 110,Artificial Intelligence Essentials,3,,,,
+AAIT 261,AWS AI Practitioner Certification,1,,,,
+//CPIN 239,Systems Analysis and Design,3,,,,
+CPIN 269,Information Technology Project Management,3,,,,
+CPIN 270,Workforce Preparation: Comptia Project + Certification,1,,,,
+CPIN 279,Information Technology Capstone,1,,,,
+//CPIN 280,Computing and Informatics CO-OP/Internship/Externship,1,,,,
+//CSCI 101,Computer Science I,3,,,,
+//CSCI 201,Computer Science II,3,,,,
+//CSCI 202,Data Structures,3,,,,
+//CSCI 210,Database Systems,3,,,,
+DBMS 110,Database Management Systems,3,,,,
+INFM 109,Informatics Fundamentals,3,,,,
+INFM 209,Informatics and Human-Computer Interaction,3,,,,
+SDEV 120,Computing Logic,3,,,,
+SDEV 140,Introduction to Software Development,3,,,,
+SDEV 143,Version Control and Collaboration,3,,,,
+//SDEV 146,Coding with AI,1,,,,
+//SDEV 148,Intro to Game Development,3,,,,
+SDEV 153,Website Development,3,,,,
+//SDEV 155,Content Management Systems,3,,,,
+//SDEV 160,Programming With Data,3,,,,
+//SDEV 200,Software Development with Java,3,,,,
+//SDEV 210,Systems Programming with Rust,3,,,,
+//SDEV 220,Software Development Using Python,3,,,,
+//SDEV 230,Software Development using C++,3,,,,
+SDEV 240,Software Development Using C#,3,,,,
+//SDEV 243,Software Resilience and Reliability,1,,,,
+SDEV 245,Security and Secure Coding,3,,,,
+//SDEV 248,Advanced Simulation and Game Design,3,,,,
+//SDEV 250,JavaScript/TypeScript for Inter-Process Development,3,,,,
+SDEV 255,Web Application Development,3,,,,
+SDEV 257,Front-end Frameworks,3,,,,
+//SDEV 260,iOS Swift Application Development,3,,,,
+SDEV 264,Mobile Application Development,3,,,,
+SDEV 265,Systems/Software Analysis and Projects,3,,,,
+//SDEV 266,Advanced iOS Swift Application Development,3,,,,
+SDEV 268,Algorithms and Design Patterns,3,,,,
+SDEV 274,C# Certification,1,,,,
+SVAD 150,Cloud Foundations,3,,,,
+//VISC 104,User Experience/Interface (UX/UI) I,3,,,,
+//VISC 202,User Experience/Interface (UX/UI) Design II,3,,,,
+
+[schedule]
+year,term,code
+1,Fall 1,IVYT 115
+1,Fall 1,SDEV 120
+1,Fall 1,INFM 109
+1,Fall 2,SVAD 150
+1,Fall 2,SDEV 140
+1,Fall 2,DBMS 110
+1,Spring 1,SDEV 153
+1,Spring 1,SDEV 143
+1,Spring 1,AAIT 110
+1,Spring 2,SDEV 255
+1,Spring 2,ENGL 111
+1,Summer,PSYC 101
+1,Summer,COMM 101
+2,Fall 1,SCIN 111
+2,Fall 1,SDEV 240
+2,Fall 2,SDEV 257
+2,Fall 2,MATH 135
+2,Spring 1,SDEV 243
+2,Spring 2,CPIN 279
+2,Spring 2,SDEV 265
+
+[unscheduled]
+code
+CPIN 269

@@ -392,6 +392,13 @@ function parseSectionedCompletionGuide(rows) {
 
     for (const record of records("courses")) {
         const where = `Courses row ${record.row}`;
+        const rawCode = record.values.code ?? "";
+
+        // a code that starts with // stays in the file but is left out of the guide
+        if (rawCode.startsWith("//")) {
+            continue;
+        }
+
         const course = {};
 
         for (const [column, key] of Object.entries(course_column_map)) {

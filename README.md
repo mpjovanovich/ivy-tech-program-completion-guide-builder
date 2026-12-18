@@ -105,4 +105,5 @@ Each `code` must match a course in `[courses]`, and a course can't be both sched
 - To list more than one choice, separate them with a semicolon: `Monday;Wednesday`.
 - Capital letters, spaces, hyphens and underscores don't matter: `fall1` works for `Fall 1`, and `sdev120` works for `SDEV 120`.
 - Blank rows are fine.
+- Start a course `code` with `//` to keep the row in the file but leave that course out of the guide.
 - Each course can only appear once in `[courses]`, and once in either `[schedule]` or `[unscheduled]`.
