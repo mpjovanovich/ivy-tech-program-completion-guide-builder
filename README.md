@@ -10,7 +10,7 @@ Turns a spreadsheet of courses into a printable program completion guide.
 2. Edit it for your program (see below).
 3. Save or download it as **CSV**.
 4. Drop the file on the app, or click to choose it. If anything needs fixing, you'll see a list of every problem and the row it's on. Fix them and upload again.
-5. Click the printer button to print or save as PDF. The guide shrinks to fit one letter-size page, and the PDF is named after the program.
+5. Click the printer button to print or save as PDF. Shorter guides shrink to fit one letter-size page. Once the scheduled and unscheduled courses together pass 26, the guide stays full size and continues on the next page. The PDF is named after the program.
 
 Your file stays on your computer. Nothing is uploaded to a server.
 
@@ -27,6 +27,7 @@ program_name,Software Development
 degree_type,AAS
 days_and_times_listed,FALSE
 icons_listed,TRUE
+shrink_to_fit_page,TRUE
 program_start,Fall
 program_track,Web Developer Track
 years_valid,2027-2028
@@ -43,6 +44,8 @@ limited_enrollment_after,Year 1 Fall
 `days_and_times_listed` controls the column with each course's `preferred_days` and `preferred_times`. Use `TRUE` to show it, or `FALSE` to hide it and leave more room for course names.
 
 `icons_listed` controls the icon row at the top of the guide and the icons on the right of each course. Use `TRUE` to show them, or `FALSE` to hide them. Leave it blank to show them.
+
+`shrink_to_fit_page` controls shrinking for shorter guides. Use `TRUE` to fit one letter-size page, or `FALSE` to keep full size. Leave it blank to shrink. Once the scheduled and unscheduled lists together have more than 26 courses, the guide stays full size and continues on the next page either way.
 
 `degree_description` and `credit_hours` fill the box at the bottom of the guide, for example "Associate of Applied Science (60 Credit Hours)". `credit_hours` must be a whole number and needs a `degree_description`.
 
@@ -94,6 +97,7 @@ Each `code` must match a course in `[courses]`, and a course can't be both sched
 | `program_start`            | Fall, Spring                                                         |
 | `days_and_times_listed`    | TRUE, FALSE                                                          |
 | `icons_listed`             | TRUE, FALSE                                                          |
+| `shrink_to_fit_page`       | TRUE, FALSE                                                          |
 | `limited_enrollment_after` | Year, then Fall, Spring or Summer (e.g. Year 1 Fall)                 |
 
 ## Tips

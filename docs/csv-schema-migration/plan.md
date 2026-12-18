@@ -30,6 +30,7 @@ Rows of field and value. Header: `field,value`.
 | `program_track`            | `different_start_or_program_track`                             | optional                                                               |
 | `days_and_times_listed`    | `days_and_times_listed`                                        | required; `TRUE` or `FALSE`, converted to a boolean                    |
 | `icons_listed`             | `icons_listed`                                                 | optional; `TRUE` or `FALSE`, converted to a boolean. Blank shows icons |
+| `shrink_to_fit_page`       | `shrink_to_fit_page`                                           | optional; `TRUE` or `FALSE`, converted to a boolean. Blank shrinks     |
 | `years_valid`              | `years_valid`                                                  | optional                                                               |
 | `degree_description`       | `degree_description`                                           | optional; text of the box at the bottom of the guide                   |
 | `credit_hours`             | `credit_hours`                                                 | optional integer; needs `degree_description`                           |
@@ -107,7 +108,7 @@ year,term,code
 ```
 {
   program_name, degree_type, program_start,
-  different_start_or_program_track, days_and_times_listed, icons_listed, years_valid,
+  different_start_or_program_track, days_and_times_listed, icons_listed, shrink_to_fit_page, years_valid,
   degree_description, credit_hours, unscheduled_credit_hours,
   "Year 1": {
     "Fall 1": [
@@ -167,7 +168,7 @@ Errors (stop and show the list):
 - A `[program]`, `[courses]` or `[schedule]` section is missing, or sections are out of order. `[unscheduled]` is optional and comes last.
 - A section has unknown, missing or duplicate header columns.
 - A required value is missing (`program_name`, `degree_type`, `days_and_times_listed`, a course `code` or `name`).
-- A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `icons_listed`, `term`, `course_type`, `preferred_days`, `limited_enrollment_after`).
+- A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `icons_listed`, `shrink_to_fit_page`, `term`, `course_type`, `preferred_days`, `limited_enrollment_after`).
 - `limited_enrollment_after` names a season with no scheduled courses.
 - `year` isn't a whole number of 1 or more.
 - `credit_hours` isn't a whole number.
@@ -218,13 +219,17 @@ Also add link to running GH pages application.
 
 Done: added the app link, upload and print behavior, and what `program_start`, `program_track`, `years_valid`, `days_and_times_listed` and `course_type` change on the guide.
 
+### 6.6.9 Move shrink to fit to an option
+
+Done: `[program]` field `shrink_to_fit_page` (`TRUE` or `FALSE`). Blank or omitted keeps the previous default of shrinking a shorter guide onto one letter-size page. `FALSE` keeps full size. The course limit is hardcoded at 26, counted across `[schedule]` and `[unscheduled]`. Past that, the guide stays full size and continues on the next page.
+
 ### 6.7 Add rendered examples.
 
-Have full rendered PDFs in the docs folder. Link to this. Make sure examples have clear names indicating options:
+Have full rendered PDF in the docs folder. Link to this. Use following options:
 
-- `full`
-- `no-icons`
-- `no-dates`
+- show icons
+- do not show dates
+- shrink to fit
 
 Really the date option is not preferred. Maybe it'd be good to show an example image in the readme showing the rendered file without dates, so that it doesn't look as cluttered.
 

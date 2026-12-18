@@ -34,6 +34,10 @@ const badgeMap = {
     "Dual Credit": [dualCreditPath, "legend-dual-credit-badge"]
 };
 
+// Scheduled plus unscheduled courses. About 25 fit on one letter page at full
+// size. Past this count, keep full size and continue on the next page.
+const maxCoursesToShrink = 26;
+
 function buildPage() {
     const content = document.querySelector('.page-content');
     const page = document.querySelector('.page');
@@ -55,10 +59,14 @@ function buildPage() {
         const daysAndTimesListed = data.days_and_times_listed
         // blank or missing keeps the current default of showing icons
         const iconsListed = data.icons_listed !== false;
+        // blank or missing keeps the current default of shrinking to one page
+        const shrinkToFitPage = data.shrink_to_fit_page !== false;
         let maxBadgeLength = 0;
+        let displayedCourseCount = 0;
 
         // function expressions stay inside this block so they can use the constants above
         const addCourseRow = function(table, course) {
+            displayedCourseCount++;
             const row = createTableRow(table);
 
             addTableData(row, buildCheckbox());
@@ -148,12 +156,19 @@ function buildPage() {
         const footer = document.getElementById("footer");
         content.appendChild(footer);
 
-        // scale the page down to fit
-        scaleToFit();
+        // Shrink only for shorter guides. A long scheduled + unscheduled list
+        // stays full size and continues on the next page.
+        if (shrinkToFitPage && displayedCourseCount <= maxCoursesToShrink) {
+            scaleToFit();
+        } else {
+            flowToPages();
+        }
 
         // animate in
         requestAnimationFrame(() => {
-            page.classList.add("fly-in");
+            document.querySelectorAll(".page").forEach((sheet) => {
+                sheet.classList.add("fly-in");
+            });
         });
     
     } else {
@@ -418,6 +433,107 @@ function scaleToFit() {
     if (contentHeight > availableHeight) {
         const scaleRatio = availableHeight / contentHeight;
         content.style.zoom = scaleRatio;
+    }
+}
+
+// letter page height at 96dpi
+const pageHeightPx = 1056;
+
+function contentLimit(page) {
+    const header = page.querySelector(".page-header");
+    const content = page.querySelector(".page-content");
+    const headerBlock = header
+        ? header.offsetHeight + parseFloat(getComputedStyle(header).marginBottom)
+        : 0;
+    const pad = content
+        ? parseFloat(getComputedStyle(content).paddingTop) + parseFloat(getComputedStyle(content).paddingBottom)
+        : 0;
+
+    return pageHeightPx - headerBlock - pad - 16;
+}
+
+function flowToPages() {
+    const container = document.querySelector(".container");
+    const firstPage = document.querySelector(".page");
+    const firstContent = firstPage.querySelector(".page-content");
+    const pieces = [];
+
+    for (const child of [...firstContent.children]) {
+        if (child.classList.contains("semester-block")) {
+            const title = child.querySelector(".semester-block-header").textContent;
+            for (const row of child.querySelectorAll("tr")) {
+                pieces.push({ kind: "course", title, row });
+            }
+        } else {
+            pieces.push({ kind: "node", node: child });
+        }
+        child.remove();
+    }
+
+    let page = firstPage;
+    let content = firstContent;
+    let openTitle = null;
+    let openTable = null;
+
+    const fits = () => content.scrollHeight <= contentLimit(page);
+
+    const startPage = () => {
+        page = document.createElement("div");
+        page.classList.add("page", "page-continuation");
+        content = document.createElement("div");
+        content.classList.add("page-content");
+        page.appendChild(content);
+        container.appendChild(page);
+        openTitle = null;
+        openTable = null;
+    };
+
+    const openSemester = (title) => {
+        if (openTitle === title && openTable?.isConnected) {
+            return;
+        }
+
+        const block = document.createElement("div");
+        block.classList.add("semester-block");
+
+        const header = document.createElement("div");
+        header.classList.add("semester-block-header");
+        header.textContent = title;
+        block.appendChild(header);
+
+        const table = document.createElement("table");
+        block.appendChild(table);
+        content.appendChild(block);
+
+        openTitle = title;
+        openTable = table;
+    };
+
+    for (const piece of pieces) {
+        if (piece.kind === "node") {
+            content.appendChild(piece.node);
+            if (!fits() && content.childElementCount > 1) {
+                content.removeChild(piece.node);
+                startPage();
+                content.appendChild(piece.node);
+            }
+            openTitle = null;
+            openTable = null;
+            continue;
+        }
+
+        openSemester(piece.title);
+        openTable.appendChild(piece.row);
+        if (!fits()) {
+            openTable.removeChild(piece.row);
+            const block = openTable.parentElement;
+            if (openTable.rows.length === 0) {
+                block.remove();
+            }
+            startPage();
+            openSemester(piece.title);
+            openTable.appendChild(piece.row);
+        }
     }
 }
 

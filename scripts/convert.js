@@ -16,6 +16,7 @@ const program_field_map = {
     "program_track": "different_start_or_program_track",
     "days_and_times_listed": "days_and_times_listed",
     "icons_listed": "icons_listed",
+    "shrink_to_fit_page": "shrink_to_fit_page",
     "years_valid": "years_valid",
     "degree_description": "degree_description",
     "credit_hours": "credit_hours",
@@ -79,6 +80,7 @@ const allowed_values = {
     "program_start": lookup(["Fall", "Spring"]),
     "days_and_times_listed": true_false,
     "icons_listed": true_false,
+    "shrink_to_fit_page": true_false,
     "course_type": lookup(["Core Course", "General Education", "Elective", "Pre-Requisite", "Dual Credit"]),
     "preferred_days": lookup(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]),
     "term": lookup(terms)
@@ -355,7 +357,7 @@ function parseSectionedCompletionGuide(rows) {
         }
 
         const key = program_field_map[field];
-        if (key === "days_and_times_listed" || key === "icons_listed") {
+        if (key === "days_and_times_listed" || key === "icons_listed" || key === "shrink_to_fit_page") {
             result[key] = value === "TRUE";
         } else if (key === "credit_hours") {
             if (/^\d+$/.test(value)) {
