@@ -118,7 +118,7 @@ Rules to keep:
 
 ### 1. Write the format spec for users
 
-Add a short user-facing reference (`docs/csv-schema-migration/format.md`, later moved to a permanent location) covering the three sections, the `;` list delimiter, the allowed values for every fixed-list column, and a full example. Non-technical users will eventually edit these files, so use plain language and avoid JSON.
+Add a short user-facing guide as the repo's `README.md`, covering the three sections, the `;` list delimiter, the allowed values for every fixed-list column, and a full example. Non-technical users will eventually edit these files, so use plain language and avoid JSON.
 
 ### 2. Convert the existing data
 
@@ -143,7 +143,7 @@ Run the legacy parser on `data/SDEV-AAS.csv` and the new parser on `data/SDEV-AA
 
 Users will see these errors, so each message should name the section and spreadsheet row, and say what was expected. For example: `Schedule row 14: course "SDEV 2555" is not listed in [courses].` or `Courses row 3, preferred_days: "Mon" is not allowed. Use one of: Monday, Tuesday, …`
 
-Matching ignores case, spaces, hyphens and underscores. This applies to section labels, column headings, program field names, fixed-list values, and course codes used in the schedule. For example, `[Program]`, `Credit Hours`, `fall1`, `in person`, `true` and `sdev120` are all accepted. Values are converted to their standard spelling (`Fall 1`, `In-Person`, `SDEV 120`) so badges and labels still render correctly. Anything that doesn't match after that, such as `Mon` or `Fal 1`, is an error. Collect all errors in a single pass rather than stopping at the first one, so users can fix everything at once. Allowed values are listed in `format.md`.
+Matching ignores case, spaces, hyphens and underscores. This applies to section labels, column headings, program field names, fixed-list values, and course codes used in the schedule. For example, `[Program]`, `Credit Hours`, `fall1`, `in person`, `true` and `sdev120` are all accepted. Values are converted to their standard spelling (`Fall 1`, `In-Person`, `SDEV 120`) so badges and labels still render correctly. Anything that doesn't match after that, such as `Mon` or `Fal 1`, is an error. Collect all errors in a single pass rather than stopping at the first one, so users can fix everything at once. Allowed values are listed in `README.md`.
 
 Errors (stop and show the list):
 
@@ -172,7 +172,7 @@ Making `days_and_times_listed` required replaces the current check in `pageBuild
 
 There look to be some columns like "notes" that are not used anywhere. Maybe this is just comments?
 
-Review the "guide.html" file. Not sure what this was doing or if it's really even necessary.
+Review the "guide.html" file. Not sure what this was doing or if it's really even necessary. Is this what format.md was supposed to be documenting?
 
 ### 6.6 Add option to hide icons row / inline badges
 
