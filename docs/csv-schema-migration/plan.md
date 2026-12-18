@@ -14,7 +14,7 @@ Replace the current grid-style completion guide CSV with a sectioned CSV that se
 
 ## New schema
 
-One CSV file with three sections, in this order. Each section starts with a marker row (`[program]`, `[courses]` or `[schedule]` in column A). The row after the marker is the section's header row. Blank rows are ignored anywhere. All cells are trimmed.
+One CSV file with three required sections, plus an optional `[unscheduled]` section, in this order. Each section starts with a marker row (`[program]`, `[courses]`, `[schedule]` or `[unscheduled]` in column A). The row after the marker is the section's header row. Blank rows are ignored anywhere. All cells are trimmed.
 
 Fields that hold lists use `;` between items, so they never need quoting.
 
@@ -33,6 +33,7 @@ Rows of field and value. Header: `field,value`.
 | `years_valid`              | `years_valid`                                                  | optional                                                               |
 | `degree_description`       | `degree_description`                                           | optional; text of the box at the bottom of the guide                   |
 | `credit_hours`             | `credit_hours`                                                 | optional integer; needs `degree_description`                           |
+| `unscheduled_credit_hours` | `unscheduled_credit_hours`                                     | optional integer of 1 or more; hours required from `[unscheduled]`     |
 | `limited_enrollment_after` | `limited_enrollment` item in that season's last scheduled term | optional; year and season, e.g. `Year 1 Fall`                          |
 
 ### `[courses]`
@@ -64,6 +65,16 @@ Course sequencing only. Header: `year,term,code`.
 | `code` | a `code` from `[courses]`                              |
 
 Row order is display order within a term.
+
+### `[unscheduled]`
+
+Optional. Courses students choose from to meet `unscheduled_credit_hours`. Header: `code`.
+
+| column | values                    |
+| ------ | ------------------------- |
+| `code` | a `code` from `[courses]` |
+
+A course can appear in `[schedule]` or `[unscheduled]`, not both. Row order is display order. These courses print at the bottom of the guide under a heading such as "Select 3 Credit Hours".
 
 ### Example (abbreviated)
 
@@ -97,7 +108,7 @@ year,term,code
 {
   program_name, degree_type, program_start,
   different_start_or_program_track, days_and_times_listed, icons_listed, years_valid,
-  degree_description, credit_hours,
+  degree_description, credit_hours, unscheduled_credit_hours,
   "Year 1": {
     "Fall 1": [
       { type: "course", class_code, course_name, credit_hours, ... },
@@ -106,6 +117,9 @@ year,term,code
     ...
   },
   ...
+  unscheduled: [
+    { type: "course", class_code, course_name, credit_hours, ... }
+  ]
 }
 ```
 
@@ -113,6 +127,7 @@ Rules to keep:
 
 - Year keys are `"Year N"`, built from the `year` column.
 - Years and terms appear in the order they first show up in `[schedule]`. The current format uses file order, and `pageBuilder.js` renders in insertion order.
+- `[unscheduled]` courses go in the `unscheduled` array, after every `"Year N"` key. `pageBuilder.js` prints that group at the bottom of the guide, with a heading built from `unscheduled_credit_hours`.
 - A `limited_enrollment` item is added only when `limited_enrollment_after` is set. It goes at the end of the last scheduled term in that season (for example `Fall 2`, or `Fall 1` if there's no `Fall 2`), because the guide prints both halves of a season as one block.
 - `credit_hours` is converted to an integer. Anything that isn't a whole number is rejected (see step 5).
 
@@ -149,15 +164,19 @@ Matching ignores case, spaces, hyphens and underscores. This applies to section 
 
 Errors (stop and show the list):
 
-- A `[program]`, `[courses]` or `[schedule]` section is missing or out of order.
+- A `[program]`, `[courses]` or `[schedule]` section is missing, or sections are out of order. `[unscheduled]` is optional and comes last.
 - A section has unknown, missing or duplicate header columns.
 - A required value is missing (`program_name`, `degree_type`, `days_and_times_listed`, a course `code` or `name`).
 - A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `icons_listed`, `term`, `course_type`, `preferred_days`, `limited_enrollment_after`).
 - `limited_enrollment_after` names a season with no scheduled courses.
-- `year` or `credit_hours` isn't a whole number.
+- `year` isn't a whole number of 1 or more.
+- `credit_hours` isn't a whole number.
+- `unscheduled_credit_hours` isn't a whole number of 1 or more.
+- `unscheduled_credit_hours` is set but `[unscheduled]` has no courses, or `[unscheduled]` has courses but `unscheduled_credit_hours` is missing.
+- The `[unscheduled]` courses add up to fewer credit hours than `unscheduled_credit_hours`.
 - Two `[courses]` rows share the same `code`.
-- A schedule `course` refers to a code that isn't in `[courses]`.
-- The same course is scheduled more than once.
+- A schedule or unscheduled `code` refers to a course that isn't in `[courses]`.
+- The same course is scheduled more than once, listed more than once in `[unscheduled]`, or both scheduled and unscheduled.
 
 A course listed in `[courses]` but not used in `[schedule]` is fine and expected. `[courses]` tracks the program's full course set, including electives that aren't in the recommended sequence.
 
@@ -185,15 +204,17 @@ Done: `limited_enrollment` rows also moved out of `[schedule]`, into a `[program
 
 ### 6.5.6 Add a way to add courses that can be slotted into any slot (no preferred term)
 
-Possible format:
-
-```
-any,any,TEST 111
-```
+Done: selection-bucket courses live in an optional `[unscheduled]` section (`code` column), and `[program]` field `unscheduled_credit_hours` is how many hours students must complete from that set. Those courses print at the bottom of the guide under a heading such as "Select 3 Credit Hours".
 
 ### 6.6 Add option to hide icons row / inline badges
 
 Done: `[program]` field `icons_listed` (`TRUE` or `FALSE`). `FALSE` hides the icon legend at the top of the guide and the badges on the right of each course row. Blank or omitted keeps the icons, which is the previous default.
+
+### 6.6.5 Figure out what limited_enrollment_after is being used for.
+
+Still have no idea how limited_enrollment_after is being used. It's in the [program] section but has no value.
+
+I know that this creates a footer at the bottom of the term block, but don't know more than that. This seems to be controlled by the dates option - are there ideas being conflated? Do we need more granular options?
 
 ### 6.7 Add rendered examples.
 

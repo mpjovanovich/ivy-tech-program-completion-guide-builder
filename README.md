@@ -14,7 +14,7 @@ Turns a spreadsheet of courses into a printable program completion guide.
 
 ## What goes in the file
 
-The file has three parts. Each starts with a label in column A, followed by a row of column headings.
+The file has three required parts, plus an optional `[unscheduled]` part. Each starts with a label in column A, followed by a row of column headings.
 
 **`[program]`**: details for the top of the guide.
 
@@ -30,6 +30,7 @@ program_track,Web Developer Track
 years_valid,2027-2028
 degree_description,Associate of Applied Science
 credit_hours,60
+unscheduled_credit_hours,3
 limited_enrollment_after,Year 1 Fall
 ```
 
@@ -40,6 +41,8 @@ limited_enrollment_after,Year 1 Fall
 `degree_description` and `credit_hours` fill the box at the bottom of the guide, for example "Associate of Applied Science (60 Credit Hours)". `credit_hours` must be a whole number and needs a `degree_description`.
 
 `limited_enrollment_after` adds a red notice telling students to finish or be enrolled in the courses above it before registering for programmatic courses. Give a year and season, like `Year 1 Fall`, and the notice prints under that season's courses. Leave it blank for no notice.
+
+`unscheduled_credit_hours` is how many credit hours students must complete from the `[unscheduled]` course list. It must be a whole number of 1 or more, and it needs at least one `[unscheduled]` course.
 
 **`[courses]`**: every course in the program, one per row. Include electives even if they aren't in the schedule.
 
@@ -61,10 +64,22 @@ year,term,code
 
 `code` must match a course in `[courses]`.
 
+**`[unscheduled]`**: optional list of courses students choose from. These print at the bottom of the guide as a selection bucket. The heading uses `unscheduled_credit_hours`, for example "Select 3 Credit Hours".
+
+```
+[unscheduled]
+code
+TEST 111
+TEST 112
+```
+
+Each `code` must match a course in `[courses]`, and a course can't be both scheduled and unscheduled.
+
 ## Choices
 
 | column                                        | choices                                                              |
 | --------------------------------------------- | -------------------------------------------------------------------- |
+| `year`                                        | 1, 2, …                                                              |
 | `term`                                        | Fall 1, Fall 2, Spring 1, Spring 2, Summer                           |
 | `course_type`                                 | Core Course, General Education, Elective, Pre-Requisite, Dual Credit |
 | `preferred_days`                              | Monday through Sunday, spelled out                                   |
@@ -78,4 +93,4 @@ year,term,code
 - To list more than one choice, separate them with a semicolon: `Monday;Wednesday`.
 - Capital letters and spaces don't matter: `fall1` works for `Fall 1`.
 - Blank rows are fine.
-- Each course can only appear once in `[courses]` and once in `[schedule]`.
+- Each course can only appear once in `[courses]`, and once in either `[schedule]` or `[unscheduled]`.

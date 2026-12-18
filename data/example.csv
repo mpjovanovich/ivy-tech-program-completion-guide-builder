@@ -9,6 +9,7 @@ program_track,Web Developer Track
 years_valid,2027-2028
 degree_description,Associate of Applied Science
 credit_hours,60
+unscheduled_credit_hours,3
 limited_enrollment_after,
 
 [courses]
@@ -34,6 +35,8 @@ SDEV 243,Software Resilince and Reliability,1,8 Weeks,Elective,Tuesday;Thursday,
 CPIN 269,Information Technology Project Management,3,8 Weeks,Core Course;Dual Credit,Tuesday;Thursday,6:00pm - 9:50pm
 CPIN 279,Information Technology Capstone,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm
 SDEV 265,Systems/Software Analysis and Projects,3,8 Weeks,Core Course,Tuesday;Thursday,6:00pm - 8:45pm
+TEST 111,Technical Elective Option A,3,8 Weeks,Elective,,
+TEST 112,Technical Elective Option B,3,8 Weeks,Elective,,
 
 [schedule]
 year,term,code
@@ -58,4 +61,8 @@ year,term,code
 2,Spring 1,CPIN 269
 2,Spring 2,CPIN 279
 2,Spring 2,SDEV 265
-any,any,TEST 111
+
+[unscheduled]
+code
+TEST 111
+TEST 112

@@ -19,6 +19,7 @@ const program_field_map = {
     "years_valid": "years_valid",
     "degree_description": "degree_description",
     "credit_hours": "credit_hours",
+    "unscheduled_credit_hours": "unscheduled_credit_hours",
     "limited_enrollment_after": null
 }
 
@@ -46,18 +47,21 @@ const list_fields = new Set([
     "preferred_days"
 ]);
 
-const section_order = ["program", "courses", "schedule"];
+const section_order = ["program", "courses", "schedule", "unscheduled"];
+const required_sections = ["program", "courses", "schedule"];
 
 const section_labels = {
     "program": "Program",
     "courses": "Courses",
-    "schedule": "Schedule"
+    "schedule": "Schedule",
+    "unscheduled": "Unscheduled"
 }
 
 const section_columns = {
     "program": ["field", "value"],
     "courses": Object.keys(course_column_map),
-    "schedule": ["year", "term", "code"]
+    "schedule": ["year", "term", "code"],
+    "unscheduled": ["code"]
 }
 
 const section_column_lookups = Object.fromEntries(
@@ -212,7 +216,7 @@ function splitSections(rows, errors) {
             skipping = true;
 
             if (!section_order.includes(name)) {
-                errors.push(`Row ${rowNumber}: "${values[0]}" is not a known section. Use [program], [courses] or [schedule].`);
+                errors.push(`Row ${rowNumber}: "${values[0]}" is not a known section. Use [program], [courses], [schedule] or [unscheduled].`);
             } else if (name in sections) {
                 errors.push(`Row ${rowNumber}: section [${name}] appears more than once.`);
             } else {
@@ -225,7 +229,7 @@ function splitSections(rows, errors) {
 
         if (current === null) {
             if (!skipping) {
-                errors.push(`Row ${rowNumber}: this row is not inside a section. Every row must come after a [program], [courses] or [schedule] label.`);
+                errors.push(`Row ${rowNumber}: this row is not inside a section. Every row must come after a [program], [courses], [schedule] or [unscheduled] label.`);
                 skipping = true;
             }
             return;
@@ -257,13 +261,17 @@ function splitSections(rows, errors) {
     const present = section_order.filter((name) => name in sections);
     const inFileOrder = Object.keys(sections);
     if (present.join() !== inFileOrder.join()) {
-        errors.push("Sections must be in this order: [program], [courses], [schedule].");
+        errors.push("Sections must be in this order: [program], [courses], [schedule], then optional [unscheduled].");
+    }
+
+    for (const name of required_sections) {
+        if (!(name in sections)) {
+            errors.push(`Missing section [${name}]. Add the [${name}] label row, then the column headings.`);
+        }
     }
 
     for (const name of section_order) {
-        if (!(name in sections)) {
-            errors.push(`Missing section [${name}]. Add the [${name}] label row, then the column headings.`);
-        } else if (sections[name].header === null) {
+        if (name in sections && sections[name].header === null) {
             errors.push(`${section_labels[name]}: section [${name}] is missing its column headings.`);
         }
     }
@@ -354,6 +362,12 @@ function parseSectionedCompletionGuide(rows) {
                 result[key] = parseInt(value, 10);
             } else {
                 errors.push(`${where}, credit_hours: "${value}" is not a whole number.`);
+            }
+        } else if (key === "unscheduled_credit_hours") {
+            if (/^[1-9]\d*$/.test(value)) {
+                result[key] = parseInt(value, 10);
+            } else {
+                errors.push(`${where}, unscheduled_credit_hours: "${value}" is not a whole number of 1 or more.`);
             }
         } else {
             result[key] = value;
@@ -482,6 +496,56 @@ function parseSectionedCompletionGuide(rows) {
             type: "course",
             ...courses.get(codeKey)
         });
+    }
+
+    const unscheduledRows = new Map();
+    const unscheduledCourses = [];
+
+    for (const record of records("unscheduled")) {
+        const where = `Unscheduled row ${record.row}`;
+        const code = record.values.code ?? "";
+
+        if (!code) {
+            errors.push(`${where}: code is required.`);
+            continue;
+        }
+
+        const codeKey = normalize(code);
+
+        if (!courses.has(codeKey)) {
+            errors.push(`${where}: course "${code}" is not listed in [courses].`);
+            continue;
+        }
+        if (scheduledRows.has(codeKey)) {
+            errors.push(`${where}: course "${code}" is already scheduled on row ${scheduledRows.get(codeKey)}.`);
+            continue;
+        }
+        if (unscheduledRows.has(codeKey)) {
+            errors.push(`${where}: course "${code}" is already listed on row ${unscheduledRows.get(codeKey)}.`);
+            continue;
+        }
+        unscheduledRows.set(codeKey, record.row);
+
+        unscheduledCourses.push({
+            type: "course",
+            ...courses.get(codeKey)
+        });
+    }
+
+    const hasUnscheduledHours = providedFields.has("unscheduled_credit_hours");
+    if (unscheduledCourses.length > 0 && !hasUnscheduledHours) {
+        errors.push("Program: unscheduled_credit_hours is required when [unscheduled] lists courses.");
+    }
+    if (hasUnscheduledHours && unscheduledCourses.length === 0) {
+        errors.push("Unscheduled: add the courses students can choose from, or remove unscheduled_credit_hours.");
+    }
+    if (unscheduledCourses.length > 0 && hasUnscheduledHours && result.unscheduled_credit_hours != null) {
+        const listedHours = unscheduledCourses.reduce((sum, course) => sum + (course.credit_hours ?? 0), 0);
+        const missingHours = unscheduledCourses.some((course) => course.credit_hours == null);
+        if (!missingHours && listedHours < result.unscheduled_credit_hours) {
+            errors.push(`Unscheduled: the listed courses add up to ${listedHours} credit hours, which is less than unscheduled_credit_hours (${result.unscheduled_credit_hours}).`);
+        }
+        result.unscheduled = unscheduledCourses;
     }
 
     if (limitedEnrollment) {

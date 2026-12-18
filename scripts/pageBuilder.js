@@ -57,7 +57,27 @@ function buildPage() {
         const iconsListed = data.icons_listed !== false;
         let maxBadgeLength = 0;
 
+        // function expressions stay inside this block so they can use the constants above
+        const addCourseRow = function(table, course) {
+            const row = createTableRow(table);
+
+            addTableData(row, buildCheckbox());
+            addTableData(row, buildCourseName(course.class_code, course.course_name));
+            addTableData(row, buildTextSpan(course.credit_hours + " Credits"));
+            addTableData(row, buildTextSpan(parseDayTime(course.preferred_days, course.preferred_times)), daysAndTimesListed);
+            addTableData(row, buildTextSpan(course.course_length));
+            const badges = iconsListed ? buildBadges(course.course_type) : buildBadges(null);
+            addTableData(row, badges, iconsListed);
+            if (badges.children.length > maxBadgeLength) {
+                maxBadgeLength = badges.children.length;
+            }
+        }
+
         for (const [yearKey, yearValue] of Object.entries(data)) {
+            if (yearKey === "unscheduled") {
+                continue;
+            }
+
             let semesters = {}; // for grouping (e.g. "Fall 1" and "Fall 2" are grouped into "Fall")
             // these should be objects with key year, and value array of semester items
             for (const [semesterKey, semesterValue] of Object.entries(yearValue)) {
@@ -80,20 +100,8 @@ function buildPage() {
                 
                 // each semester should hold an array of courses
                 for (const [, course] of Object.entries(semesterValue)) {
-                    // create a td for class_code, course_name, credit_hours, preferred_times, course_length, and add badges from course_type
                     if (course.type == "course") {
-                        const row = createTableRow(_currentTable);
-
-                        addTableData(row, buildCheckbox());
-                        addTableData(row, buildCourseName(course.class_code, course.course_name));
-                        addTableData(row, buildTextSpan(course.credit_hours + " Credits"));
-                        addTableData(row, buildTextSpan(parseDayTime(course.preferred_days, course.preferred_times)), daysAndTimesListed);
-                        addTableData(row, buildTextSpan(course.course_length));
-                        const badges = iconsListed ? buildBadges(course.course_type) : buildBadges(null);
-                        addTableData(row, badges, iconsListed);
-                        if (badges.children.length > maxBadgeLength) {
-                            maxBadgeLength = badges.children.length;
-                        }
+                        addCourseRow(_currentTable, course);
                     }
 
                     if (course.type == "limited_enrollment") {
@@ -101,6 +109,18 @@ function buildPage() {
                             buildLimitedEnrollmentBlock();
                         }
                     }
+                }
+            }
+        }
+
+        const unscheduledCourses = data.unscheduled ?? [];
+        if (unscheduledCourses.length > 0) {
+            const hours = data.unscheduled_credit_hours;
+            const hourLabel = hours === 1 ? "Credit Hour" : "Credit Hours";
+            const unscheduledTable = createSemesterBlock(`Select ${hours} ${hourLabel}`);
+            for (const course of unscheduledCourses) {
+                if (course.type == "course") {
+                    addCourseRow(unscheduledTable, course);
                 }
             }
         }
