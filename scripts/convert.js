@@ -15,7 +15,9 @@ const program_field_map = {
     "program_start": "program_start",
     "program_track": "different_start_or_program_track",
     "days_and_times_listed": "days_and_times_listed",
-    "years_valid": "years_valid"
+    "years_valid": "years_valid",
+    "degree_description": "degree_description",
+    "credit_hours": "credit_hours"
 }
 
 const course_column_map = {
@@ -64,7 +66,7 @@ const allowed_values = {
     "course_type": lookup(["Core Course", "General Education", "Elective", "Pre-Requisite", "Dual Credit"]),
     "preferred_days": lookup(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]),
     "term": lookup(terms),
-    "kind": lookup(["course", "certification", "limited_enrollment"])
+    "kind": lookup(["course", "limited_enrollment"])
 }
 
 // ignores case, spaces, hyphens and underscores so "fall1" matches "Fall 1"
@@ -323,6 +325,12 @@ function parseSectionedCompletionGuide(rows) {
         const key = program_field_map[field];
         if (key === "days_and_times_listed") {
             result[key] = value === "TRUE";
+        } else if (key === "credit_hours") {
+            if (/^\d+$/.test(value)) {
+                result[key] = parseInt(value, 10);
+            } else {
+                errors.push(`${where}, credit_hours: "${value}" is not a whole number.`);
+            }
         } else {
             result[key] = value;
         }
@@ -333,6 +341,9 @@ function parseSectionedCompletionGuide(rows) {
             if (!providedFields.has(field)) {
                 errors.push(`Program: ${field} is required.`);
             }
+        }
+        if (providedFields.has("credit_hours") && !providedFields.has("degree_description")) {
+            errors.push("Program: credit_hours is only shown with degree_description. Add a degree_description or remove credit_hours.");
         }
     }
 
@@ -450,11 +461,6 @@ function parseSectionedCompletionGuide(rows) {
             item = {
                 type: "course",
                 ...courses.get(codeKey)
-            };
-        } else if (kind === "certification") {
-            item = {
-                type: "certification",
-                name: value
             };
         } else if (kind === "limited_enrollment") {
             const enabled = true_false.get(normalize(value));

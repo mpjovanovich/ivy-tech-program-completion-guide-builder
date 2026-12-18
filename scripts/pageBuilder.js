@@ -75,7 +75,6 @@ function buildPage() {
                     continue;
                 }
                 const _currentTable = createSemesterBlock(semesterKey);
-                const _certContainer = createCertContainer() ;
                 
                 // each semester should hold an array of courses
                 for (const [, course] of Object.entries(semesterValue)) {
@@ -94,10 +93,6 @@ function buildPage() {
                             maxBadgeLength = badges.children.length;
                         }
                     }
-                    
-                    if (course.type == "certification") {
-                        buildCertBlock(_certContainer, course.name);
-                    }
 
                     if (course.type == "limited_enrollment") {
                         if (course.enabled == true) {
@@ -107,6 +102,8 @@ function buildPage() {
                 }
             }
         }
+
+        setDegreeDescription(data.degree_description, data.credit_hours);
 
         // make the badges column width fit to the amount of badges that are added
         // 16 is the width of each badge in pixels, and 4 is the gap size between each badge
@@ -210,11 +207,17 @@ function buildPage() {
         return courseDiv;
     }
 
-    function buildCertBlock(certContainer, name) {
+    function setDegreeDescription(degreeDescription, creditHours) {
+        if (!degreeDescription) {
+            return;
+        }
+
         const block = document.createElement("div");
-        block.textContent = name;
+        block.textContent = creditHours == null
+            ? degreeDescription
+            : degreeDescription + " (" + creditHours + " Credit Hours)";
         block.classList.add("degree-box");
-        certContainer.appendChild(block);
+        createCertContainer().appendChild(block);
     }
 
     function buildLimitedEnrollmentBlock() {

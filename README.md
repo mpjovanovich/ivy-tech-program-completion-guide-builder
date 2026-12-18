@@ -27,9 +27,13 @@ days_and_times_listed,FALSE
 program_start,Fall
 program_track,Web Developer Track
 years_valid,2027-2028
+degree_description,Associate of Applied Science
+credit_hours,60
 ```
 
 `program_name`, `degree_type` and `days_and_times_listed` are required. Leave the others blank if you don't need them.
+
+`degree_description` and `credit_hours` fill the box at the bottom of the guide, for example "Associate of Applied Science (60 Credit Hours)". `credit_hours` must be a whole number and needs a `degree_description`.
 
 **`[courses]`**: every course in the program, one per row. Include electives even if they aren't in the schedule.
 
@@ -47,10 +51,9 @@ Only `code` and `name` are required.
 [schedule]
 year,term,kind,value
 1,Fall 1,course,SDEV 120
-2,Spring 2,certification,Associate of Applied Science (60 Credit Hours)
 ```
 
-`kind` is `course` (`value` is a course code from `[courses]`), `certification` (`value` is the text to show), or `limited_enrollment` (`value` is `TRUE`).
+`kind` is `course` (`value` is a course code from `[courses]`) or `limited_enrollment` (`value` is `TRUE`).
 
 ## Choices
 

@@ -30,20 +30,22 @@ Rows of field and value. Header: `field,value`.
 | `program_track`         | `different_start_or_program_track` | optional                                            |
 | `days_and_times_listed` | `days_and_times_listed`            | required; `TRUE` or `FALSE`, converted to a boolean |
 | `years_valid`           | `years_valid`                      | optional                                            |
+| `degree_description`    | `degree_description`               | optional; text of the box at the bottom of the guide |
+| `credit_hours`          | `credit_hours`                     | optional integer; needs `degree_description`        |
 
 ### `[courses]`
 
 One row per course. A course appears at most once per guide, so recommended scheduling details (preferred days and times) live here rather than in the schedule.
 
-| column                     | maps to JSON key           | type                     |
-| -------------------------- | -------------------------- | ------------------------ |
-| `code`                     | `class_code`               | string; unique, required |
-| `name`                     | `course_name`              | string; required         |
-| `credit_hours`             | `credit_hours`             | integer                  |
-| `course_length`            | `course_length`            | string                   |
-| `course_type`              | `course_type`              | list                     |
-| `preferred_days`           | `preferred_days`           | list                     |
-| `preferred_times`          | `preferred_times`          | string                   |
+| column            | maps to JSON key  | type                     |
+| ----------------- | ----------------- | ------------------------ |
+| `code`            | `class_code`      | string; unique, required |
+| `name`            | `course_name`     | string; required         |
+| `credit_hours`    | `credit_hours`    | integer                  |
+| `course_length`   | `course_length`   | string                   |
+| `course_type`     | `course_type`     | list                     |
+| `preferred_days`  | `preferred_days`  | list                     |
+| `preferred_times` | `preferred_times` | string                   |
 
 Empty cells are left out of the course object, which matches current behavior.
 
@@ -57,8 +59,8 @@ Sequencing only. Header: `year,term,kind,value`.
 | ------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `year`  | positive integer (`1`, `2`, …)                                                                                           |
 | `term`  | `Fall 1`, `Fall 2`, `Spring 1`, `Spring 2` or `Summer`                                                                   |
-| `kind`  | `course`, `certification` or `limited_enrollment`                                                                        |
-| `value` | for `course`, a `code` from `[courses]`; for `certification`, the display name; for `limited_enrollment`, `TRUE`/`FALSE` |
+| `kind`  | `course` or `limited_enrollment`                                                                                         |
+| `value` | for `course`, a `code` from `[courses]`; for `limited_enrollment`, `TRUE`/`FALSE`                                        |
 
 Row order is display order within a term.
 
@@ -73,6 +75,8 @@ program_track,Web Developer Track
 degree_type,AAS
 days_and_times_listed,FALSE
 years_valid,2027-2028
+degree_description,Associate of Applied Science
+credit_hours,60
 
 [courses]
 code,name,credit_hours,course_length,course_type,preferred_days,preferred_times
@@ -83,7 +87,6 @@ SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:
 year,term,kind,value
 1,Fall 1,course,IVYT 115
 1,Fall 1,course,SDEV 120
-2,Spring 2,certification,Associate of Applied Science (60 Credit Hours)
 ```
 
 ## JSON output contract (unchanged)
@@ -92,10 +95,10 @@ year,term,kind,value
 {
   program_name, degree_type, program_start,
   different_start_or_program_track, days_and_times_listed, years_valid,
+  degree_description, credit_hours,
   "Year 1": {
     "Fall 1": [
       { type: "course", class_code, course_name, credit_hours, ... },
-      { type: "certification", name },
       { type: "limited_enrollment", enabled: true }
     ],
     ...
@@ -170,6 +173,18 @@ Making `days_and_times_listed` required replaces the current check in `pageBuild
 Done: removed the course columns the guide never displayed (`preferred_modality`, `modalities_offered`, `other_sections_offered`, `offered_another_semester`, `notes`) from the parser, `data/example.csv` and `README.md`. The guide data for the remaining columns is unchanged.
 
 Review the "guide.html" file. Not sure what this was doing or if it's really even necessary. Is this what format.md was supposed to be documenting?
+
+### 6.5.5 Fix awkward formatting of footer row
+
+Done: the degree box at the bottom of the guide was a `certification` row in `[schedule]` (`2,Spring 2,certification,Associate of Applied Science (60 Credit Hours)`), but year and term never mattered for it. It now comes from two `[program]` fields, `degree_description` and `credit_hours`, and `pageBuilder.js` builds the "(60 Credit Hours)" text and renders the box once after all semesters. `certification` is no longer a schedule `kind`, and the `certification` item is gone from the JSON.
+
+### 6.5.6 Add a way to add courses that can be slotted into any slot (no preferred term)
+
+Possible format:
+
+```
+any,any,course,TEST 111
+```
 
 ### 6.6 Add option to hide icons row / inline badges
 

@@ -6,6 +6,8 @@ days_and_times_listed,FALSE
 program_start,Fall
 program_track,Web Developer Track
 years_valid,2027-2028
+degree_description,Associate of Applied Science
+credit_hours,60
 
 [courses]
 code,name,credit_hours,course_length,course_type,preferred_days,preferred_times
@@ -54,4 +56,4 @@ year,term,kind,value
 2,Spring 1,course,CPIN 269
 2,Spring 2,course,CPIN 279
 2,Spring 2,course,SDEV 265
-2,Spring 2,certification,Associate of Applied Science (60 Credit Hours)
+any,any,course,TEST 111
