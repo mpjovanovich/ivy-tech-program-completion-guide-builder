@@ -122,7 +122,7 @@ Add a short user-facing reference (`docs/csv-schema-migration/format.md`, later 
 
 ### 2. Convert the existing data
 
-Convert `data/SDEV-AAS.csv` to the new format as `data/SDEV-AAS.v2.csv`. Copy values exactly, including the existing typo "Software Resilince and Reliability" and the order of semesters in `offered_another_semester`, so the parity check in step 4 gives an exact match. Fix data issues in a separate change afterward.
+Convert `data/SDEV-AAS.csv` to the new format as `data/SDEV-AAS-new.csv`. Copy values exactly, including the existing typo "Software Resilince and Reliability" and the order of semesters in `offered_another_semester`, so the parity check in step 4 gives an exact match. Fix data issues in a separate change afterward.
 
 There's only one data file, so convert it by hand. If more legacy files show up before the cutover, write a one-off converter that runs the legacy parser and writes the new format.
 
@@ -137,7 +137,7 @@ There's only one data file, so convert it by hand. If more legacy files show up 
 
 ### 4. Check that output matches
 
-Run the legacy parser on `data/SDEV-AAS.csv` and the new parser on `data/SDEV-AAS.v2.csv`, and deep-compare the JSON. They must be identical, including key order for years and terms. Then render both through `guide.html` and compare visually, including print preview.
+Run the legacy parser on `data/SDEV-AAS.csv` and the new parser on `data/SDEV-AAS-new.csv`, and deep-compare the JSON. They must be identical, including key order for years and terms, with one expected difference: the legacy parser adds an empty array for every term block in the grid (e.g. Year 2 Summer), while the new parser only creates terms that have schedule rows. `pageBuilder.js` already skips empty terms, so remove empty term arrays from the legacy output before comparing. Then render both through `guide.html` and compare visually, including print preview.
 
 ### 5. Report errors in user terms
 
@@ -166,7 +166,7 @@ The parser currently returns only data. It will also need to return a list of er
 
 ### 6. Cutover
 
-- Replace `data/SDEV-AAS.csv` with the converted file and delete the `.v2` copy.
+- Replace `data/SDEV-AAS.csv` with the converted file and delete the `-new` copy.
 - Remove the legacy parser and the format detection.
 - Update any upload page text or sample links so they point to the new format.
 

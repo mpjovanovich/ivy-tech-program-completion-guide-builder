@@ -30,6 +30,40 @@ const root_field_map = {
     "Years Valid": "years_valid"
 }
 
+const section_marker = /^\[(\w+)\]$/;
+const list_separator = ";";
+
+const program_field_map = {
+    "program_name": "program_name",
+    "degree_type": "degree_type",
+    "program_start": "program_start",
+    "program_track": "different_start_or_program_track",
+    "days_and_times_listed": "days_and_times_listed",
+    "years_valid": "years_valid"
+}
+
+const course_column_map = {
+    "code": "class_code",
+    "name": "course_name",
+    "credit_hours": "credit_hours",
+    "course_length": "course_length",
+    "course_type": "course_type",
+    "preferred_days": "preferred_days",
+    "preferred_times": "preferred_times",
+    "preferred_modality": "preferred_modality",
+    "modalities_offered": "modalities_offered",
+    "other_sections_offered": "other_sections_offered",
+    "offered_another_semester": "offered_another_semester",
+    "notes": "notes"
+}
+
+const list_fields = new Set([
+    "course_type",
+    "preferred_days",
+    "modalities_offered",
+    "offered_another_semester"
+]);
+
 function clean(value) {
     if (value === null || value === undefined) {
         return "";
@@ -91,6 +125,135 @@ export async function parseCompletionGuide(csvInput) {
     const rawContent = typeof csvInput === "string" ? csvInput : await csvInput.text();
     const rows = parseCsv(rawContent);
 
+    if (rows.some((row) => clean(row[0]) === "[program]")) {
+        return parseSectionedCompletionGuide(rows);
+    }
+
+    return parseLegacyCompletionGuide(rows);
+}
+
+function splitSections(rows) {
+    const sections = {};
+    let current = null;
+
+    for (const row of rows) {
+        const values = row.map(clean);
+
+        if (values.every((value) => value === "")) {
+            continue;
+        }
+
+        const marker = values[0].match(section_marker);
+        if (marker) {
+            current = { header: null, records: [] };
+            sections[marker[1]] = current;
+            continue;
+        }
+
+        if (current === null) {
+            continue;
+        }
+
+        // first row after a marker is the header
+        if (current.header === null) {
+            current.header = values;
+            continue;
+        }
+
+        const record = {};
+        current.header.forEach((name, i) => {
+            record[name] = values[i] ?? "";
+        });
+        current.records.push(record);
+    }
+
+    return sections;
+}
+
+function parseSectionedCompletionGuide(rows) {
+    const sections = splitSections(rows);
+
+    for (const name of ["program", "courses", "schedule"]) {
+        if (!(name in sections)) {
+            throw new Error(`Missing section [${name}]`);
+        }
+    }
+
+    const result = {};
+
+    for (const record of sections.program.records) {
+        const key = program_field_map[record.field];
+
+        if (key && record.value) {
+            if (key === "days_and_times_listed") {
+                result[key] = record.value === "TRUE";
+            } else {
+                result[key] = record.value;
+            }
+        }
+    }
+
+    const courses = new Map();
+
+    for (const record of sections.courses.records) {
+        const course = {};
+
+        for (const [column, key] of Object.entries(course_column_map)) {
+            const value = record[column];
+
+            if (!value) {
+                continue;
+            }
+
+            if (list_fields.has(key)) {
+                course[key] = value
+                    .split(list_separator)
+                    .map((x) => x.trim())
+                    .filter(Boolean);
+            } else if (key === "credit_hours" && /^\d+$/.test(value)) {
+                course[key] = parseInt(value, 10);
+            } else {
+                course[key] = value;
+            }
+        }
+
+        courses.set(course.class_code, course);
+    }
+
+    for (const record of sections.schedule.records) {
+        const yearKey = `Year ${record.year}`;
+        result[yearKey] ??= {};
+        result[yearKey][record.term] ??= [];
+        const items = result[yearKey][record.term];
+
+        if (record.kind === "course") {
+            const course = courses.get(record.value);
+
+            if (!course) {
+                throw new Error(`Schedule: course "${record.value}" is not listed in [courses]`);
+            }
+
+            items.push({
+                type: "course",
+                ...course
+            });
+        } else if (record.kind === "certification") {
+            items.push({
+                type: "certification",
+                name: record.value
+            });
+        } else if (record.kind === "limited_enrollment" && record.value === "TRUE") {
+            items.push({
+                type: "limited_enrollment",
+                enabled: true
+            });
+        }
+    }
+
+    return result;
+}
+
+function parseLegacyCompletionGuide(rows) {
     const result = {};
     let currentYear = null;
     let currentTerm = null;
