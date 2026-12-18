@@ -33,7 +33,7 @@ Rows of field and value. Header: `field,value`.
 
 ### `[courses]`
 
-One row per course. A course appears at most once per guide, so recommended scheduling details (preferred days, times and modality) live here rather than in the schedule.
+One row per course. A course appears at most once per guide, so recommended scheduling details (preferred days and times) live here rather than in the schedule.
 
 | column                     | maps to JSON key           | type                     |
 | -------------------------- | -------------------------- | ------------------------ |
@@ -44,13 +44,10 @@ One row per course. A course appears at most once per guide, so recommended sche
 | `course_type`              | `course_type`              | list                     |
 | `preferred_days`           | `preferred_days`           | list                     |
 | `preferred_times`          | `preferred_times`          | string                   |
-| `preferred_modality`       | `preferred_modality`       | string                   |
-| `modalities_offered`       | `modalities_offered`       | list                     |
-| `other_sections_offered`   | `other_sections_offered`   | string                   |
-| `offered_another_semester` | `offered_another_semester` | list                     |
-| `notes`                    | `notes`                    | string                   |
 
 Empty cells are left out of the course object, which matches current behavior.
+
+`preferred_modality`, `modalities_offered`, `other_sections_offered`, `offered_another_semester` and `notes` were in the original format but removed in step 6.5 because nothing on the guide used them.
 
 ### `[schedule]`
 
@@ -78,9 +75,9 @@ days_and_times_listed,FALSE
 years_valid,2027-2028
 
 [courses]
-code,name,credit_hours,course_length,course_type,preferred_days,preferred_times,preferred_modality,modalities_offered,other_sections_offered,offered_another_semester,notes
-IVYT 115,Student Success - Information Technology,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:00pm - 8:45pm,Hybrid,Online,Yes,Fall 1;Fall 2;Spring 1;Spring 2;Summer,
+code,name,credit_hours,course_length,course_type,preferred_days,preferred_times
+IVYT 115,Student Success - Information Technology,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm
+SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:00pm - 8:45pm
 
 [schedule]
 year,term,kind,value
@@ -150,7 +147,7 @@ Errors (stop and show the list):
 - A `[program]`, `[courses]` or `[schedule]` section is missing or out of order.
 - A section has unknown, missing or duplicate header columns.
 - A required value is missing (`program_name`, `degree_type`, `days_and_times_listed`, a course `code` or `name`).
-- A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `term`, `kind`, `course_type`, `preferred_days`, `preferred_modality`, `modalities_offered`, `other_sections_offered`, `offered_another_semester`, `limited_enrollment` value).
+- A value isn't one of its allowed values (`program_start`, `days_and_times_listed`, `term`, `kind`, `course_type`, `preferred_days`, `limited_enrollment` value).
 - `year` or `credit_hours` isn't a whole number.
 - Two `[courses]` rows share the same `code`.
 - A schedule `course` refers to a code that isn't in `[courses]`.
@@ -170,7 +167,7 @@ Making `days_and_times_listed` required replaces the current check in `pageBuild
 
 ### 6.5 Audit for unused functionality
 
-There look to be some columns like "notes" that are not used anywhere. Maybe this is just comments?
+Done: removed the course columns the guide never displayed (`preferred_modality`, `modalities_offered`, `other_sections_offered`, `offered_another_semester`, `notes`) from the parser, `data/example.csv` and `README.md`. The guide data for the remaining columns is unchanged.
 
 Review the "guide.html" file. Not sure what this was doing or if it's really even necessary. Is this what format.md was supposed to be documenting?
 

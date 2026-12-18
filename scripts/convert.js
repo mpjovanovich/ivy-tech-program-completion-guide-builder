@@ -25,19 +25,12 @@ const course_column_map = {
     "course_length": "course_length",
     "course_type": "course_type",
     "preferred_days": "preferred_days",
-    "preferred_times": "preferred_times",
-    "preferred_modality": "preferred_modality",
-    "modalities_offered": "modalities_offered",
-    "other_sections_offered": "other_sections_offered",
-    "offered_another_semester": "offered_another_semester",
-    "notes": "notes"
+    "preferred_times": "preferred_times"
 }
 
 const list_fields = new Set([
     "course_type",
-    "preferred_days",
-    "modalities_offered",
-    "offered_another_semester"
+    "preferred_days"
 ]);
 
 const section_order = ["program", "courses", "schedule"];
@@ -63,7 +56,6 @@ const program_field_lookup = lookup(Object.keys(program_field_map));
 const required_program_fields = ["program_name", "degree_type", "days_and_times_listed"];
 
 const true_false = lookup(["TRUE", "FALSE"]);
-const modalities = lookup(["Hybrid", "In-Person", "Online"]);
 
 // keyed by program field or column name
 const allowed_values = {
@@ -71,10 +63,6 @@ const allowed_values = {
     "days_and_times_listed": true_false,
     "course_type": lookup(["Core Course", "General Education", "Elective", "Pre-Requisite", "Dual Credit"]),
     "preferred_days": lookup(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]),
-    "preferred_modality": modalities,
-    "modalities_offered": modalities,
-    "other_sections_offered": lookup(["Yes", "No"]),
-    "offered_another_semester": lookup(terms),
     "term": lookup(terms),
     "kind": lookup(["course", "certification", "limited_enrollment"])
 }

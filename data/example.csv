@@ -8,28 +8,28 @@ program_track,Web Developer Track
 years_valid,2027-2028
 
 [courses]
-code,name,credit_hours,course_length,course_type,preferred_days,preferred_times,preferred_modality,modalities_offered,other_sections_offered,offered_another_semester,notes
-IVYT 115,Student Success - Information Technology,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:00pm - 8:45pm,Hybrid,Online,Yes,Fall 1;Fall 2;Spring 1;Spring 2;Summer,
-INFM 109,Informatics Fundamentals,3,8 Weeks,Pre-Requisite;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SVAD 150,Cloud Foundations,3,8 Weeks,Core Course;Dual Credit,Monday;Wednesday,9:00am - 11:45am,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 140,Introduction to Software Development,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-DBMS 110,Introduction to Data Analytics,3,8 Weeks,Core Course;Dual Credit,Friday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 153,Website Development,3,8 Weeks,Core Course;Dual Credit,Monday;Wednesday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 143,Version Control and Collaboration,3,8 Weeks,Core Course,Monday;Wednesday,6:00pm - 8:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-AAIT 110,AI Essentials,3,8 Weeks,Core Course;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm,In-Person,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 255,Web Application Development,3,8 Weeks,Core Course,Tuesday;Thursday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-ENGL 111,English Composition,3,8 Weeks,General Education;Dual Credit,Monday;Wednesday,11:00am - 12:15pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-PSYC 101,Intro to Psychology,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,6:00pm - 8:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-COMM 101,Fundamentals of Public Speaking,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SCIN 111,Physical Science,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,8:00am - 11:50am,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 240,Software Development with C#,3,8 Weeks,Elective;Dual Credit,Tuesday;Thursday,6:00pm - 8:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 257,Front-End Frameworks,3,8 Weeks,Elective,Tuesday;Thursday,6:00pm - 8:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-MATH 135,Finite Math,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm,In-Person,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 243,Software Resilince and Reliability,1,8 Weeks,Elective,Tuesday;Thursday,5:00pm - 5:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-CPIN 269,Information Technology Project Management,3,8 Weeks,Core Course;Dual Credit,Tuesday;Thursday,6:00pm - 9:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-CPIN 279,Information Technology Capstone,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
-SDEV 265,Systems/Software Analysis and Projects,3,8 Weeks,Core Course,Tuesday;Thursday,6:00pm - 8:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+code,name,credit_hours,course_length,course_type,preferred_days,preferred_times
+IVYT 115,Student Success - Information Technology,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm
+SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:00pm - 8:45pm
+INFM 109,Informatics Fundamentals,3,8 Weeks,Pre-Requisite;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm
+SVAD 150,Cloud Foundations,3,8 Weeks,Core Course;Dual Credit,Monday;Wednesday,9:00am - 11:45am
+SDEV 140,Introduction to Software Development,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,1:00pm - 3:45pm
+DBMS 110,Introduction to Data Analytics,3,8 Weeks,Core Course;Dual Credit,Friday,1:00pm - 3:45pm
+SDEV 153,Website Development,3,8 Weeks,Core Course;Dual Credit,Monday;Wednesday,1:00pm - 3:45pm
+SDEV 143,Version Control and Collaboration,3,8 Weeks,Core Course,Monday;Wednesday,6:00pm - 8:45pm
+AAIT 110,AI Essentials,3,8 Weeks,Core Course;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm
+SDEV 255,Web Application Development,3,8 Weeks,Core Course,Tuesday;Thursday,1:00pm - 3:45pm
+ENGL 111,English Composition,3,8 Weeks,General Education;Dual Credit,Monday;Wednesday,11:00am - 12:15pm
+PSYC 101,Intro to Psychology,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,6:00pm - 8:50pm
+COMM 101,Fundamentals of Public Speaking,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm
+SCIN 111,Physical Science,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,8:00am - 11:50am
+SDEV 240,Software Development with C#,3,8 Weeks,Elective;Dual Credit,Tuesday;Thursday,6:00pm - 8:45pm
+SDEV 257,Front-End Frameworks,3,8 Weeks,Elective,Tuesday;Thursday,6:00pm - 8:45pm
+MATH 135,Finite Math,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm
+SDEV 243,Software Resilince and Reliability,1,8 Weeks,Elective,Tuesday;Thursday,5:00pm - 5:50pm
+CPIN 269,Information Technology Project Management,3,8 Weeks,Core Course;Dual Credit,Tuesday;Thursday,6:00pm - 9:50pm
+CPIN 279,Information Technology Capstone,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm
+SDEV 265,Systems/Software Analysis and Projects,3,8 Weeks,Core Course,Tuesday;Thursday,6:00pm - 8:45pm
 
 [schedule]
 year,term,kind,value

@@ -35,8 +35,8 @@ years_valid,2027-2028
 
 ```
 [courses]
-code,name,credit_hours,course_length,course_type,preferred_days,preferred_times,preferred_modality,modalities_offered,other_sections_offered,offered_another_semester,notes
-SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:00pm - 8:45pm,Hybrid,Online,Yes,Fall 1;Fall 2;Spring 1;Spring 2;Summer,
+code,name,credit_hours,course_length,course_type,preferred_days,preferred_times
+SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:00pm - 8:45pm
 ```
 
 Only `code` and `name` are required.
@@ -56,13 +56,11 @@ year,term,kind,value
 
 | column                                        | choices                                                              |
 | --------------------------------------------- | -------------------------------------------------------------------- |
-| `term`, `offered_another_semester`            | Fall 1, Fall 2, Spring 1, Spring 2, Summer                           |
+| `term`                                        | Fall 1, Fall 2, Spring 1, Spring 2, Summer                           |
 | `course_type`                                 | Core Course, General Education, Elective, Pre-Requisite, Dual Credit |
 | `preferred_days`                              | Monday through Sunday, spelled out                                   |
-| `preferred_modality`, `modalities_offered`    | Hybrid, In-Person, Online                                            |
 | `program_start`                               | Fall, Spring                                                         |
 | `days_and_times_listed`, `limited_enrollment` | TRUE, FALSE                                                          |
-| `other_sections_offered`                      | Yes, No                                                              |
 
 ## Tips
 
