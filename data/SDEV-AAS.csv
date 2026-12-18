@@ -1,176 +1,57 @@
-Program Name,,Software Development,,,,,,,,,
-Program Start,,Fall,,,,,,,,,
-Program Track,,Web Developer Track,,,,,,,,,
-Degree Type,,AAS,,,,,,,,,
-Days and Times Listed?,,FALSE,,,,,,,,,
-Years Valid,,2027-2028,,,,,,,,,
-,,,,,,,,,,,
-Year 1,,Fall 1,,Class Code:,IVYT 115,,Class Code:,SDEV 120,,Class Code:,INFM 109
-,,,,Name of Course:,Student Success - Information Technology,,Name of Course:,Computing Logic,,Name of Course:,Informatics Fundamentals
-,,,,Preferred Days:,"Monday, Wednesday",,Preferred Days:,"Monday, Wednesday",,Preferred Days:,"Tuesday, Thursday"
-,,,,Preferred Times:,5:00pm - 5:50pm,,Preferred Times:,6:00pm - 8:45pm,,Preferred Times:,1:00pm - 3:45pm
-,,,,Credit Hours:,1,,Credit Hours:,3,,Credit Hours:,3
-,,,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,Hybrid
-,,,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks
-,,,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes
-,,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Fall 1, Fall 2, Spring 1, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer"
-,,,,Type of Course,Core Course,,Type of Course,"Pre-Requisite, Dual Credit",,Type of Course,"Pre-Requisite, Dual Credit"
-,,,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online
-,,,,Notes:,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Fall 2,,Class Code:,SVAD 150,,Class Code:,SDEV 140,,Class Code:,DBMS 110
-,,,,Name of Course:,Cloud Foundations,,Name of Course:,Introduction to Software Development,,Name of Course:,Introduction to Data Analytics
-,,,,Preferred Days:,"Monday, Wednesday",,Preferred Days:,"Monday, Wednesday",,Preferred Days:,Friday
-,,,,Preferred Times:,9:00am - 11:45am,,Preferred Times:,1:00pm - 3:45pm,,Preferred Times:,1:00pm - 3:45pm
-,,,,Credit Hours:,3,,Credit Hours:,3,,Credit Hours:,3
-,,,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,Hybrid
-,,,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks
-,,,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes
-,,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer"
-,,,,Type of Course,"Core Course, Dual Credit",,Type of Course,"Pre-Requisite, Dual Credit",,Type of Course,"Core Course, Dual Credit"
-,,,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online
-,,,,Notes:,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Spring 1,,Class Code:,SDEV 153,,Class Code:,SDEV 143,,Class Code:,AAIT 110
-,,,,Name of Course:,Website Development,,Name of Course:,Version Control and Collaboration,,Name of Course:,AI Essentials
-,,,,Preferred Days:,"Monday, Wednesday",,Preferred Days:,"Monday, Wednesday",,Preferred Days:,"Tuesday, Thursday"
-,,,,Preferred Times:,1:00pm - 3:45pm,,Preferred Times:,6:00pm - 8:45pm,,Preferred Times:,1:00pm - 3:45pm
-,,,,Credit Hours:,3,,Credit Hours:,3,,Credit Hours:,3
-,,,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,In-Person
-,,,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks
-,,,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes
-,,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer"
-,,,,Type of Course,"Core Course, Dual Credit",,Type of Course,Core Course,,Type of Course,"Core Course, Dual Credit"
-,,,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online
-,,,,Notes:,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Spring 2,,,,,Class Code:,SDEV 255,,Class Code:,ENGL 111
-,,,,,,,Name of Course:,Web Application Development,,Name of Course:,English Composition
-,,,,,,,Preferred Days:,"Tuesday, Thursday",,Preferred Days:,"Monday, Wednesday"
-,,,,,,,Preferred Times:,1:00pm - 3:45pm,,Preferred Times:,11:00am - 12:15pm
-,,,,,,,Credit Hours:,3,,Credit Hours:,3
-,,,,,,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,Hybrid
-,,,,,,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks
-,,,,,,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes
-,,,,,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer"
-,,,,,,,Type of Course,Core Course,,Type of Course,"General Education, Dual Credit"
-,,,,,,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online
-,,,,,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Summer,,Class Code:,PSYC 101,,Class Code:,,,Class Code:,COMM 101
-,,,,Name of Course:,Intro to Psychology,,Name of Course:,,,Name of Course:,Fundamentals of Public Speaking
-,,,,Preferred Days:,"Tuesday, Thursday",,Preferred Days:,,,Preferred Days:,"Tuesday, Thursday"
-,,,,Preferred Times:,6:00pm - 8:50pm,,Preferred Times:,,,Preferred Times:,1:00pm - 3:45pm
-,,,,Credit Hours:,3,,Credit Hours:,,,Credit Hours:,3
-,,,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,,,Preferred Course Modality:,Hybrid
-,,,,Course Length: ,8 Weeks,,Course Length: ,,,Course Length: ,8 Weeks
-,,,,Other Sections Offered:,Yes,,Other Sections Offered:,,,Other Sections Offered:,Yes
-,,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer"
-,,,,Type of Course,"General Education, Dual Credit",,Type of Course,,,Type of Course,"General Education, Dual Credit"
-,,,,Course Modalities Offered:,Online,,Course Modalities Offered:,,,Course Modalities Offered:,Online
-,,,,Notes:,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-Year 2,,Fall 1,,Class Code:,,,Class Code:,SCIN 111,,Class Code:,SDEV 240
-,,,,Name of Course:,,,Name of Course:,Physical Science,,Name of Course:,Software Development with C#
-,,,,Preferred Days:,,,Preferred Days:,"Tuesday, Thursday",,Preferred Days:,"Tuesday, Thursday"
-,,,,Preferred Times:,,,Preferred Times:,8:00am - 11:50am,,Preferred Times:,6:00pm - 8:45pm
-,,,,Credit Hours:,,,Credit Hours:,3,,Credit Hours:,3
-,,,,Preferred Course Modality:,,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,Hybrid
-,,,,Course Length: ,,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks
-,,,,Other Sections Offered:,,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes
-,,,,Offered Another Semester: ,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer"
-,,,,Type of Course,,,Type of Course,"General Education, Dual Credit",,Type of Course,"Elective, Dual Credit"
-,,,,Course Modalities Offered:,,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online
-,,,,Notes:,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Fall 2,,Class Code:,,,Class Code:,SDEV 257,,Class Code:,MATH 135
-,,,,Name of Course:,,,Name of Course:,Front-End Frameworks,,Name of Course:,Finite Math
-,,,,Preferred Days:,,,Preferred Days:,"Tuesday, Thursday",,Preferred Days:,"Tuesday, Thursday"
-,,,,Preferred Times:,,,Preferred Times:,6:00pm - 8:45pm,,Preferred Times:,1:00pm - 3:45pm
-,,,,Credit Hours:,,,Credit Hours:,3,,Credit Hours:,3
-,,,,Preferred Course Modality:,,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,In-Person
-,,,,Course Length: ,,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks
-,,,,Other Sections Offered:,,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes
-,,,,Offered Another Semester: ,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer"
-,,,,Type of Course,,,Type of Course,Elective,,Type of Course,"General Education, Dual Credit"
-,,,,Course Modalities Offered:,,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online
-,,,,Notes:,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Spring 1,,Class Code:,,,Class Code:,SDEV 243,,Class Code:,CPIN 269
-,,,,Name of Course:,,,Name of Course:,Software Resilince and Reliability,,Name of Course:,Information Technology Project Management
-,,,,Preferred Days:,,,Preferred Days:,"Tuesday, Thursday",,Preferred Days:,"Tuesday, Thursday"
-,,,,Preferred Times:,,,Preferred Times:,5:00pm - 5:50pm,,Preferred Times:,6:00pm - 9:50pm
-,,,,Credit Hours:,,,Credit Hours:,1,,Credit Hours:,3
-,,,,Preferred Course Modality:,,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,Hybrid
-,,,,Course Length: ,,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks
-,,,,Other Sections Offered:,,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes
-,,,,Offered Another Semester: ,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer"
-,,,,Type of Course,,,Type of Course,Elective,,Type of Course,"Core Course, Dual Credit"
-,,,,Course Modalities Offered:,,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online
-,,,,Notes:,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Spring 2,,Class Code:,,,Class Code:,CPIN 279,,Class Code:,SDEV 265
-,,,,Name of Course:,,,Name of Course:,Information Technology Capstone,,Name of Course:,Systems/Software Analysis and Projects
-,,,,Preferred Days:,,,Preferred Days:,"Monday, Wednesday",,Preferred Days:,"Tuesday, Thursday"
-,,,,Preferred Times:,,,Preferred Times:,5:00pm - 5:50pm,,Preferred Times:,6:00pm - 8:45pm
-,,,,Credit Hours:,,,Credit Hours:,1,,Credit Hours:,3
-,,,,Preferred Course Modality:,,,Preferred Course Modality:,Hybrid,,Preferred Course Modality:,Hybrid
-,,,,Course Length: ,,,Course Length: ,8 Weeks,,Course Length: ,8 Weeks
-,,,,Other Sections Offered:,,,Other Sections Offered:,Yes,,Other Sections Offered:,Yes
-,,,,Offered Another Semester: ,,,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer",,Offered Another Semester: ,"Spring 1, Fall 1, Fall 2, Spring 2, Summer"
-,,,,Type of Course,,,Type of Course,Core Course,,Type of Course,Core Course
-,,,,Course Modalities Offered:,,,Course Modalities Offered:,Online,,Course Modalities Offered:,Online
-,,,,Notes:,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,Associate of Applied Science (60 Credit Hours),,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Summer,,Class Code:,,,Class Code:,,,Class Code:,
-,,,,Name of Course:,,,Name of Course:,,,Name of Course:,
-,,,,Preferred Days:,,,Preferred Days:,,,Preferred Days:,
-,,,,Preferred Times:,,,Preferred Times:,,,Preferred Times:,
-,,,,Credit Hours:,,,Credit Hours:,,,Credit Hours:,
-,,,,Preferred Course Modality:,,,Preferred Course Modality:,,,Preferred Course Modality:,
-,,,,Course Length: ,,,Course Length: ,,,Course Length: ,
-,,,,Other Sections Offered:,,,Other Sections Offered:,,,Other Sections Offered:,
-,,,,Offered Another Semester: ,,,Offered Another Semester: ,,,Offered Another Semester: ,
-,,,,Type of Course,,,Type of Course,,,Type of Course,
-,,,,Course Modalities Offered:,,,Course Modalities Offered:,,,Course Modalities Offered:,
-,,,,Notes:,,,Notes:,,,Notes:,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
-,,,,,,,,,,,
-,,Certifications,,,,,,,,,
+[program]
+field,value
+program_name,Software Development
+degree_type,AAS
+days_and_times_listed,FALSE
+program_start,Fall
+program_track,Web Developer Track
+years_valid,2027-2028
+
+[courses]
+code,name,credit_hours,course_length,course_type,preferred_days,preferred_times,preferred_modality,modalities_offered,other_sections_offered,offered_another_semester,notes
+IVYT 115,Student Success - Information Technology,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 120,Computing Logic,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,6:00pm - 8:45pm,Hybrid,Online,Yes,Fall 1;Fall 2;Spring 1;Spring 2;Summer,
+INFM 109,Informatics Fundamentals,3,8 Weeks,Pre-Requisite;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SVAD 150,Cloud Foundations,3,8 Weeks,Core Course;Dual Credit,Monday;Wednesday,9:00am - 11:45am,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 140,Introduction to Software Development,3,8 Weeks,Pre-Requisite;Dual Credit,Monday;Wednesday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+DBMS 110,Introduction to Data Analytics,3,8 Weeks,Core Course;Dual Credit,Friday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 153,Website Development,3,8 Weeks,Core Course;Dual Credit,Monday;Wednesday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 143,Version Control and Collaboration,3,8 Weeks,Core Course,Monday;Wednesday,6:00pm - 8:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+AAIT 110,AI Essentials,3,8 Weeks,Core Course;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm,In-Person,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 255,Web Application Development,3,8 Weeks,Core Course,Tuesday;Thursday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+ENGL 111,English Composition,3,8 Weeks,General Education;Dual Credit,Monday;Wednesday,11:00am - 12:15pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+PSYC 101,Intro to Psychology,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,6:00pm - 8:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+COMM 101,Fundamentals of Public Speaking,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SCIN 111,Physical Science,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,8:00am - 11:50am,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 240,Software Development with C#,3,8 Weeks,Elective;Dual Credit,Tuesday;Thursday,6:00pm - 8:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 257,Front-End Frameworks,3,8 Weeks,Elective,Tuesday;Thursday,6:00pm - 8:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+MATH 135,Finite Math,3,8 Weeks,General Education;Dual Credit,Tuesday;Thursday,1:00pm - 3:45pm,In-Person,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 243,Software Resilince and Reliability,1,8 Weeks,Elective,Tuesday;Thursday,5:00pm - 5:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+CPIN 269,Information Technology Project Management,3,8 Weeks,Core Course;Dual Credit,Tuesday;Thursday,6:00pm - 9:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+CPIN 279,Information Technology Capstone,1,8 Weeks,Core Course,Monday;Wednesday,5:00pm - 5:50pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+SDEV 265,Systems/Software Analysis and Projects,3,8 Weeks,Core Course,Tuesday;Thursday,6:00pm - 8:45pm,Hybrid,Online,Yes,Spring 1;Fall 1;Fall 2;Spring 2;Summer,
+
+[schedule]
+year,term,kind,value
+1,Fall 1,course,IVYT 115
+1,Fall 1,course,SDEV 120
+1,Fall 1,course,INFM 109
+1,Fall 2,course,SVAD 150
+1,Fall 2,course,SDEV 140
+1,Fall 2,course,DBMS 110
+1,Spring 1,course,SDEV 153
+1,Spring 1,course,SDEV 143
+1,Spring 1,course,AAIT 110
+1,Spring 2,course,SDEV 255
+1,Spring 2,course,ENGL 111
+1,Summer,course,PSYC 101
+1,Summer,course,COMM 101
+2,Fall 1,course,SCIN 111
+2,Fall 1,course,SDEV 240
+2,Fall 2,course,SDEV 257
+2,Fall 2,course,MATH 135
+2,Spring 1,course,SDEV 243
+2,Spring 1,course,CPIN 269
+2,Spring 2,course,CPIN 279
+2,Spring 2,course,SDEV 265
+2,Spring 2,certification,Associate of Applied Science (60 Credit Hours)

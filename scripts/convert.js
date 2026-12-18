@@ -30,7 +30,7 @@ const root_field_map = {
     "Years Valid": "years_valid"
 }
 
-const section_marker = /^\[(\w+)\]$/;
+const section_marker = /^\[(.+)\]$/;
 const list_separator = ";";
 
 const program_field_map = {
@@ -63,6 +63,55 @@ const list_fields = new Set([
     "modalities_offered",
     "offered_another_semester"
 ]);
+
+const section_order = ["program", "courses", "schedule"];
+
+const section_labels = {
+    "program": "Program",
+    "courses": "Courses",
+    "schedule": "Schedule"
+}
+
+const section_columns = {
+    "program": ["field", "value"],
+    "courses": Object.keys(course_column_map),
+    "schedule": ["year", "term", "kind", "value"]
+}
+
+const section_column_lookups = Object.fromEntries(
+    Object.entries(section_columns).map(([name, columns]) => [name, lookup(columns)])
+);
+
+const program_field_lookup = lookup(Object.keys(program_field_map));
+
+const required_program_fields = ["program_name", "degree_type", "days_and_times_listed"];
+
+const true_false = lookup(["TRUE", "FALSE"]);
+const modalities = lookup(["Hybrid", "In-Person", "Online"]);
+
+// keyed by program field or column name
+const allowed_values = {
+    "program_start": lookup(["Fall", "Spring"]),
+    "days_and_times_listed": true_false,
+    "course_type": lookup(["Core Course", "General Education", "Elective", "Pre-Requisite", "Dual Credit"]),
+    "preferred_days": lookup(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]),
+    "preferred_modality": modalities,
+    "modalities_offered": modalities,
+    "other_sections_offered": lookup(["Yes", "No"]),
+    "offered_another_semester": lookup(terms),
+    "term": lookup(terms),
+    "kind": lookup(["course", "certification", "limited_enrollment"])
+}
+
+// ignores case, spaces, hyphens and underscores so "fall1" matches "Fall 1"
+function normalize(value) {
+    return value.toLowerCase().replace(/[\s_-]+/g, "");
+}
+
+// maps normalized spellings to the canonical value
+function lookup(values) {
+    return new Map([...values].map((value) => [normalize(value), value]));
+}
 
 function clean(value) {
     if (value === null || value === undefined) {
@@ -125,132 +174,354 @@ export async function parseCompletionGuide(csvInput) {
     const rawContent = typeof csvInput === "string" ? csvInput : await csvInput.text();
     const rows = parseCsv(rawContent);
 
-    if (rows.some((row) => clean(row[0]) === "[program]")) {
+    if (rows.some((row) => section_marker.test(clean(row[0])))) {
         return parseSectionedCompletionGuide(rows);
     }
 
-    return parseLegacyCompletionGuide(rows);
+    return {
+        data: parseLegacyCompletionGuide(rows),
+        errors: []
+    };
 }
 
-function splitSections(rows) {
+function columnLetter(index) {
+    let letters = "";
+    let n = index + 1;
+
+    while (n > 0) {
+        const remainder = (n - 1) % 26;
+        letters = String.fromCharCode(65 + remainder) + letters;
+        n = Math.floor((n - 1) / 26);
+    }
+
+    return letters;
+}
+
+// returns the canonical spelling, or reports the value and returns null if it isn't allowed
+function canonicalValue(column, value, where, errors) {
+    const allowed = allowed_values[column];
+
+    if (!allowed) {
+        return value;
+    }
+
+    const canonical = allowed.get(normalize(value));
+    if (canonical === undefined) {
+        errors.push(`${where}, ${column}: "${value}" is not allowed. Use one of: ${[...allowed.values()].join(", ")}.`);
+        return null;
+    }
+
+    return canonical;
+}
+
+// row numbers in records and messages match spreadsheet row numbers
+function splitSections(rows, errors) {
     const sections = {};
     let current = null;
+    let skipping = false;
 
-    for (const row of rows) {
+    rows.forEach((row, index) => {
+        const rowNumber = index + 1;
         const values = row.map(clean);
 
         if (values.every((value) => value === "")) {
-            continue;
+            return;
         }
 
         const marker = values[0].match(section_marker);
         if (marker) {
-            current = { header: null, records: [] };
-            sections[marker[1]] = current;
-            continue;
+            const name = normalize(marker[1]);
+            current = null;
+            skipping = true;
+
+            if (!section_order.includes(name)) {
+                errors.push(`Row ${rowNumber}: "${values[0]}" is not a known section. Use [program], [courses] or [schedule].`);
+            } else if (name in sections) {
+                errors.push(`Row ${rowNumber}: section [${name}] appears more than once.`);
+            } else {
+                current = { name, header: null, records: [] };
+                sections[name] = current;
+                skipping = false;
+            }
+            return;
         }
 
         if (current === null) {
-            continue;
+            if (!skipping) {
+                errors.push(`Row ${rowNumber}: this row is not inside a section. Every row must come after a [program], [courses] or [schedule] label.`);
+                skipping = true;
+            }
+            return;
         }
+
+        const label = section_labels[current.name];
 
         // first row after a marker is the header
         if (current.header === null) {
-            current.header = values;
-            continue;
+            const columns = section_column_lookups[current.name];
+            current.header = values.map((name) => columns.get(normalize(name)) ?? name);
+            checkHeader(current, rowNumber, errors);
+            return;
         }
 
-        const record = {};
-        current.header.forEach((name, i) => {
-            record[name] = values[i] ?? "";
+        const record = { row: rowNumber, values: {} };
+        values.forEach((value, i) => {
+            const name = current.header[i];
+
+            if (name) {
+                record.values[name] = value;
+            } else if (value) {
+                errors.push(`${label} row ${rowNumber}: column ${columnLetter(i)} has a value but no column heading.`);
+            }
         });
         current.records.push(record);
+    });
+
+    const present = section_order.filter((name) => name in sections);
+    const inFileOrder = Object.keys(sections);
+    if (present.join() !== inFileOrder.join()) {
+        errors.push("Sections must be in this order: [program], [courses], [schedule].");
+    }
+
+    for (const name of section_order) {
+        if (!(name in sections)) {
+            errors.push(`Missing section [${name}]. Add the [${name}] label row, then the column headings.`);
+        } else if (sections[name].header === null) {
+            errors.push(`${section_labels[name]}: section [${name}] is missing its column headings.`);
+        }
     }
 
     return sections;
 }
 
-function parseSectionedCompletionGuide(rows) {
-    const sections = splitSections(rows);
+function checkHeader(section, rowNumber, errors) {
+    const where = `${section_labels[section.name]} row ${rowNumber}`;
+    const expected = section_columns[section.name];
+    const seen = new Set();
 
-    for (const name of ["program", "courses", "schedule"]) {
-        if (!(name in sections)) {
-            throw new Error(`Missing section [${name}]`);
+    for (const name of section.header) {
+        if (!name) {
+            continue;
+        }
+        if (!expected.includes(name)) {
+            errors.push(`${where}: "${name}" is not a known column heading. Use: ${expected.join(", ")}.`);
+        } else if (seen.has(name)) {
+            errors.push(`${where}: column heading "${name}" appears more than once.`);
+        }
+        seen.add(name);
+    }
+
+    const missing = expected.filter((name) => !seen.has(name));
+    if (missing.length > 0) {
+        errors.push(`${where}: missing column heading${missing.length === 1 ? "" : "s"}: ${missing.join(", ")}.`);
+    }
+}
+
+function parseSectionedCompletionGuide(rows) {
+    const errors = [];
+    const sections = splitSections(rows, errors);
+    const records = (name) => sections[name]?.records ?? [];
+
+    const result = {};
+    const seenFields = new Set();
+    const providedFields = new Set();
+
+    for (const record of records("program")) {
+        const where = `Program row ${record.row}`;
+        const rawField = record.values.field ?? "";
+        const field = program_field_lookup.get(normalize(rawField));
+        const rawValue = record.values.value ?? "";
+
+        if (!rawField) {
+            errors.push(`${where}: field name is missing.`);
+            continue;
+        }
+        if (field === undefined) {
+            errors.push(`${where}: "${rawField}" is not a known field. Use one of: ${Object.keys(program_field_map).join(", ")}.`);
+            continue;
+        }
+        if (seenFields.has(field)) {
+            errors.push(`${where}: "${field}" is listed more than once.`);
+            continue;
+        }
+        seenFields.add(field);
+
+        if (!rawValue) {
+            continue;
+        }
+        providedFields.add(field);
+
+        const value = canonicalValue(field, rawValue, where, errors);
+        if (value === null) {
+            continue;
+        }
+
+        const key = program_field_map[field];
+        if (key === "days_and_times_listed") {
+            result[key] = value === "TRUE";
+        } else {
+            result[key] = value;
         }
     }
 
-    const result = {};
-
-    for (const record of sections.program.records) {
-        const key = program_field_map[record.field];
-
-        if (key && record.value) {
-            if (key === "days_and_times_listed") {
-                result[key] = record.value === "TRUE";
-            } else {
-                result[key] = record.value;
+    if (sections.program) {
+        for (const field of required_program_fields) {
+            if (!providedFields.has(field)) {
+                errors.push(`Program: ${field} is required.`);
             }
         }
     }
 
     const courses = new Map();
+    const courseRows = new Map();
 
-    for (const record of sections.courses.records) {
+    for (const record of records("courses")) {
+        const where = `Courses row ${record.row}`;
         const course = {};
 
         for (const [column, key] of Object.entries(course_column_map)) {
-            const value = record[column];
+            const value = record.values[column] ?? "";
 
             if (!value) {
                 continue;
             }
 
             if (list_fields.has(key)) {
-                course[key] = value
+                const items = value
                     .split(list_separator)
                     .map((x) => x.trim())
                     .filter(Boolean);
-            } else if (key === "credit_hours" && /^\d+$/.test(value)) {
-                course[key] = parseInt(value, 10);
+
+                course[key] = items
+                    .map((item) => canonicalValue(column, item, where, errors))
+                    .filter((item) => item !== null);
+            } else if (key === "credit_hours") {
+                if (/^\d+$/.test(value)) {
+                    course[key] = parseInt(value, 10);
+                } else {
+                    errors.push(`${where}, credit_hours: "${value}" is not a whole number.`);
+                }
             } else {
-                course[key] = value;
+                const canonical = canonicalValue(column, value, where, errors);
+                if (canonical !== null) {
+                    course[key] = canonical;
+                }
             }
         }
 
-        courses.set(course.class_code, course);
+        if (!course.class_code) {
+            errors.push(`${where}: code is required.`);
+            continue;
+        }
+        if (!course.course_name) {
+            errors.push(`${where}: name is required.`);
+        }
+
+        const codeKey = normalize(course.class_code);
+        if (courses.has(codeKey)) {
+            errors.push(`${where}: course "${course.class_code}" is already listed on row ${courseRows.get(codeKey)}.`);
+            continue;
+        }
+
+        courses.set(codeKey, course);
+        courseRows.set(codeKey, record.row);
     }
 
-    for (const record of sections.schedule.records) {
-        const yearKey = `Year ${record.year}`;
-        result[yearKey] ??= {};
-        result[yearKey][record.term] ??= [];
-        const items = result[yearKey][record.term];
+    const scheduledRows = new Map();
 
-        if (record.kind === "course") {
-            const course = courses.get(record.value);
+    for (const record of records("schedule")) {
+        const where = `Schedule row ${record.row}`;
+        const year = record.values.year ?? "";
+        const rawTerm = record.values.term ?? "";
+        const rawKind = record.values.kind ?? "";
+        const value = record.values.value ?? "";
+        let valid = true;
 
-            if (!course) {
-                throw new Error(`Schedule: course "${record.value}" is not listed in [courses]`);
+        if (!year) {
+            errors.push(`${where}: year is required.`);
+            valid = false;
+        } else if (!/^[1-9]\d*$/.test(year)) {
+            errors.push(`${where}, year: "${year}" is not a whole number of 1 or more.`);
+            valid = false;
+        }
+
+        const [term, kind] = [["term", rawTerm], ["kind", rawKind]].map(([column, columnValue]) => {
+            if (!columnValue) {
+                errors.push(`${where}: ${column} is required.`);
+                valid = false;
+                return null;
             }
 
-            items.push({
+            const canonical = canonicalValue(column, columnValue, where, errors);
+            if (canonical === null) {
+                valid = false;
+            }
+            return canonical;
+        });
+
+        if (!value) {
+            errors.push(`${where}: value is required.`);
+            valid = false;
+        }
+
+        if (!valid) {
+            continue;
+        }
+
+        let item = null;
+
+        if (kind === "course") {
+            const codeKey = normalize(value);
+
+            if (!courses.has(codeKey)) {
+                errors.push(`${where}: course "${value}" is not listed in [courses].`);
+                continue;
+            }
+            if (scheduledRows.has(codeKey)) {
+                errors.push(`${where}: course "${value}" is already scheduled on row ${scheduledRows.get(codeKey)}.`);
+                continue;
+            }
+            scheduledRows.set(codeKey, record.row);
+
+            item = {
                 type: "course",
-                ...course
-            });
-        } else if (record.kind === "certification") {
-            items.push({
+                ...courses.get(codeKey)
+            };
+        } else if (kind === "certification") {
+            item = {
                 type: "certification",
-                name: record.value
-            });
-        } else if (record.kind === "limited_enrollment" && record.value === "TRUE") {
-            items.push({
-                type: "limited_enrollment",
-                enabled: true
-            });
+                name: value
+            };
+        } else if (kind === "limited_enrollment") {
+            const enabled = true_false.get(normalize(value));
+
+            if (enabled === undefined) {
+                errors.push(`${where}, value: "${value}" is not allowed for limited_enrollment. Use one of: TRUE, FALSE.`);
+                continue;
+            }
+
+            // only add if it is true, so that it doesn't increase the size of the semester object
+            if (enabled === "TRUE") {
+                item = {
+                    type: "limited_enrollment",
+                    enabled: true
+                };
+            }
+        }
+
+        const yearKey = `Year ${year}`;
+        result[yearKey] ??= {};
+        result[yearKey][term] ??= [];
+
+        if (item) {
+            result[yearKey][term].push(item);
         }
     }
 
-    return result;
+    return {
+        data: errors.length > 0 ? null : result,
+        errors
+    };
 }
 
 function parseLegacyCompletionGuide(rows) {

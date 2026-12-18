@@ -13,10 +13,10 @@ Course details are written once, in Courses. The Schedule only uses the course c
 ## General rules
 
 - Each part starts with a label row: `[program]`, `[courses]` or `[schedule]` in the first column, including the square brackets.
-- The row right after the label is the column headings. Copy them exactly as shown below.
+- The row right after the label is the column headings, as shown below.
 - Blank rows are fine anywhere. Use them to make the file easier to read.
 - Some columns accept more than one value, such as a course offered on Monday and Wednesday. Separate the values with a semicolon: `Monday;Wednesday`. Spaces after the semicolon are fine.
-- Columns with a fixed list of choices must match exactly, including capital letters. For example, `Fall 1` is correct but `fall 1` and `Fall1` are not.
+- Capital letters, spaces, hyphens and underscores don't matter in labels, column headings, field names, choices from a list, or course codes. For example, `fall 1`, `Fall1` and `FALL 1` all count as `Fall 1`, and `sdev120` matches `SDEV 120`. The spelling still has to be right: `Fal 1` or `Mon` won't work.
 - If something is wrong, the upload page lists every problem with the part and row number so you can fix them all at once.
 
 ## Program
@@ -36,7 +36,7 @@ Leave the value blank for any optional field you don't need.
 
 ## Courses
 
-One row per course. Each course can only be listed once.
+One row per course. Each course can only be listed once. List every course in the program here, including electives that aren't part of the recommended schedule. Courses that aren't scheduled don't appear on the printed guide.
 
 | column | required? | what to enter |
 |---|---|---|
@@ -142,10 +142,12 @@ year,term,kind,value
 
 | message | how to fix |
 |---|---|
-| `Schedule row 14: course "SDEV 2555" is not listed in [courses]` | Fix the code in Schedule, or add the course to Courses. |
-| `Courses row 3, preferred_days: "Mon" is not a valid day` | Use the full day name, e.g. `Monday`. |
-| `Schedule row 6, term: "Fall1" is not a valid term` | Use one of `Fall 1`, `Fall 2`, `Spring 1`, `Spring 2`, `Summer`. |
-| `Courses row 8, credit_hours: "3.0" is not a whole number` | Enter `3`. |
-| `Courses: "SDEV 120" is listed more than once` | Keep one row for the course and delete the other. |
-| `Schedule: "SDEV 120" is scheduled more than once` | A course can only appear in one term. Remove the extra row. |
-| `Missing section [schedule]` | Add the `[schedule]` label row, then the column headings. |
+| `Schedule row 14: course "SDEV 2555" is not listed in [courses].` | Fix the code in Schedule, or add the course to Courses. |
+| `Courses row 3, preferred_days: "Mon" is not allowed. Use one of: Monday, …` | Use the full day name, e.g. `Monday`. |
+| `Schedule row 6, term: "Fal 1" is not allowed. Use one of: Fall 1, …` | Fix the spelling of the term. |
+| `Courses row 8, credit_hours: "3.0" is not a whole number.` | Enter `3`. |
+| `Courses row 9: course "SDEV 120" is already listed on row 4.` | Keep one row for the course and delete the other. |
+| `Schedule row 20: course "SDEV 120" is already scheduled on row 12.` | A course can only appear in one term. Remove the extra row. |
+| `Missing section [schedule]. Add the [schedule] label row, then the column headings.` | Add the `[schedule]` label row, then the column headings. |
+
+Row numbers are the row numbers you see in Excel or Google Sheets.

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Replace the current grid-style completion guide CSV with a sectioned CSV that separates program metadata, course information, and sequencing. The JSON produced by `parseCompletionGuide` must stay the same, so `pageBuilder.js` and `upload.js` don't change.
+Replace the current grid-style completion guide CSV with a sectioned CSV that separates program metadata, course information, and sequencing. The JSON produced by `parseCompletionGuide` must stay the same, so `pageBuilder.js` doesn't change. `upload.js` changes only to show errors (step 5).
 
 ## Problems with the current format
 
@@ -22,33 +22,33 @@ Fields that hold lists use `;` between items, so they never need quoting.
 
 Rows of field and value. Header: `field,value`.
 
-| field | maps to JSON key | notes |
-|---|---|---|
-| `program_name` | `program_name` | required |
-| `degree_type` | `degree_type` | required |
-| `program_start` | `program_start` | `Fall` or `Spring`; optional |
-| `program_track` | `different_start_or_program_track` | optional |
-| `days_and_times_listed` | `days_and_times_listed` | required; `TRUE` or `FALSE`, converted to a boolean |
-| `years_valid` | `years_valid` | optional |
+| field                   | maps to JSON key                   | notes                                               |
+| ----------------------- | ---------------------------------- | --------------------------------------------------- |
+| `program_name`          | `program_name`                     | required                                            |
+| `degree_type`           | `degree_type`                      | required                                            |
+| `program_start`         | `program_start`                    | `Fall` or `Spring`; optional                        |
+| `program_track`         | `different_start_or_program_track` | optional                                            |
+| `days_and_times_listed` | `days_and_times_listed`            | required; `TRUE` or `FALSE`, converted to a boolean |
+| `years_valid`           | `years_valid`                      | optional                                            |
 
 ### `[courses]`
 
 One row per course. A course appears at most once per guide, so recommended scheduling details (preferred days, times and modality) live here rather than in the schedule.
 
-| column | maps to JSON key | type |
-|---|---|---|
-| `code` | `class_code` | string; unique, required |
-| `name` | `course_name` | string; required |
-| `credit_hours` | `credit_hours` | integer |
-| `course_length` | `course_length` | string |
-| `course_type` | `course_type` | list |
-| `preferred_days` | `preferred_days` | list |
-| `preferred_times` | `preferred_times` | string |
-| `preferred_modality` | `preferred_modality` | string |
-| `modalities_offered` | `modalities_offered` | list |
-| `other_sections_offered` | `other_sections_offered` | string |
-| `offered_another_semester` | `offered_another_semester` | list |
-| `notes` | `notes` | string |
+| column                     | maps to JSON key           | type                     |
+| -------------------------- | -------------------------- | ------------------------ |
+| `code`                     | `class_code`               | string; unique, required |
+| `name`                     | `course_name`              | string; required         |
+| `credit_hours`             | `credit_hours`             | integer                  |
+| `course_length`            | `course_length`            | string                   |
+| `course_type`              | `course_type`              | list                     |
+| `preferred_days`           | `preferred_days`           | list                     |
+| `preferred_times`          | `preferred_times`          | string                   |
+| `preferred_modality`       | `preferred_modality`       | string                   |
+| `modalities_offered`       | `modalities_offered`       | list                     |
+| `other_sections_offered`   | `other_sections_offered`   | string                   |
+| `offered_another_semester` | `offered_another_semester` | list                     |
+| `notes`                    | `notes`                    | string                   |
 
 Empty cells are left out of the course object, which matches current behavior.
 
@@ -56,11 +56,11 @@ Empty cells are left out of the course object, which matches current behavior.
 
 Sequencing only. Header: `year,term,kind,value`.
 
-| column | values |
-|---|---|
-| `year` | positive integer (`1`, `2`, …) |
-| `term` | `Fall 1`, `Fall 2`, `Spring 1`, `Spring 2` or `Summer` |
-| `kind` | `course`, `certification` or `limited_enrollment` |
+| column  | values                                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `year`  | positive integer (`1`, `2`, …)                                                                                           |
+| `term`  | `Fall 1`, `Fall 2`, `Spring 1`, `Spring 2` or `Summer`                                                                   |
+| `kind`  | `course`, `certification` or `limited_enrollment`                                                                        |
 | `value` | for `course`, a `code` from `[courses]`; for `certification`, the display name; for `limited_enrollment`, `TRUE`/`FALSE` |
 
 Row order is display order within a term.
@@ -141,9 +141,9 @@ Run the legacy parser on `data/SDEV-AAS.csv` and the new parser on `data/SDEV-AA
 
 ### 5. Report errors in user terms
 
-Users will see these errors, so each message should name the section and row, and say what was expected. For example: `Schedule row 14: course "SDEV 2555" is not listed in [courses]` or `Courses row 3, preferred_days: "Mon" is not a valid day. Use the full day name, e.g. "Monday".`
+Users will see these errors, so each message should name the section and spreadsheet row, and say what was expected. For example: `Schedule row 14: course "SDEV 2555" is not listed in [courses].` or `Courses row 3, preferred_days: "Mon" is not allowed. Use one of: Monday, Tuesday, …`
 
-Validation is strict. Values that must come from a fixed list have to match it exactly, including capitalization (`TRUE`, not `True`; `Fall 1`, not `Fall1`). The only leniency is trimming spaces at the start and end of a cell or list item, since those are invisible to users. Collect all errors in a single pass rather than stopping at the first one, so users can fix everything at once. Allowed values are listed in `format.md`.
+Matching ignores case, spaces, hyphens and underscores. This applies to section labels, column headings, program field names, fixed-list values, and course codes used in the schedule. For example, `[Program]`, `Credit Hours`, `fall1`, `in person`, `true` and `sdev120` are all accepted. Values are converted to their standard spelling (`Fall 1`, `In-Person`, `SDEV 120`) so badges and labels still render correctly. Anything that doesn't match after that, such as `Mon` or `Fal 1`, is an error. Collect all errors in a single pass rather than stopping at the first one, so users can fix everything at once. Allowed values are listed in `format.md`.
 
 Errors (stop and show the list):
 
@@ -156,19 +156,22 @@ Errors (stop and show the list):
 - A schedule `course` refers to a code that isn't in `[courses]`.
 - The same course is scheduled more than once.
 
-Warnings (show, but continue rendering):
-
-- A course in `[courses]` is never scheduled.
+A course listed in `[courses]` but not used in `[schedule]` is fine and expected. `[courses]` tracks the program's full course set, including electives that aren't in the recommended sequence.
 
 Making `days_and_times_listed` required replaces the current check in `pageBuilder.js`, which never fires because of `!daysAndTimesListed === null`.
 
-The parser currently returns only data. It will also need to return a list of errors and warnings that `upload.js` can display before going to `guide.html`. This is the one expected change in `upload.js`.
+`parseCompletionGuide` returns `{ data, errors }`. When there are errors, `data` is `null` and `upload.js` lists the errors in a panel under the drop zone instead of going to `guide.html`. The file input is cleared after each upload so the same file can be re-uploaded once it's fixed.
 
 ### 6. Cutover
 
 - Replace `data/SDEV-AAS.csv` with the converted file and delete the `-new` copy.
 - Remove the legacy parser and the format detection.
 - Update any upload page text or sample links so they point to the new format.
+
+### 7. Port all AAS courses from other planning program
+
+Add all of these to the courses list in the data file.
+Alphebetize the courses list.
 
 ## Out of scope
 

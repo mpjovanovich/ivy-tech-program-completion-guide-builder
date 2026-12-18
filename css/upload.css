@@ -132,3 +132,39 @@ p {
 #cv-drop-zone * {
     pointer-events: none;
 }
+
+#upload-messages {
+    position: absolute;
+    top: calc(30% + 115px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 600px;
+    max-height: calc(70% - 135px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 15px 18px;
+    border-radius: 1rem;
+    border-left: 6px solid var(--hover-invalid);
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.875rem;
+
+    &[hidden] {
+        display: none;
+    }
+
+    #upload-messages-title {
+        font-weight: 700;
+    }
+
+    ul {
+        margin: 0.5rem 0 0;
+        padding-left: 1.25rem;
+    }
+
+    li + li {
+        margin-top: 0.35rem;
+    }
+}
