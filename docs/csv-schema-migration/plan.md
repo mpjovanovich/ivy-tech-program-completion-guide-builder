@@ -164,9 +164,17 @@ Making `days_and_times_listed` required replaces the current check in `pageBuild
 
 ### 6. Cutover
 
-- Replace `data/SDEV-AAS.csv` with the converted file and delete the `-new` copy.
-- Remove the legacy parser and the format detection.
+- Remove the legacy parser and the format detection. A file without section labels now gets a single error saying it doesn't use the current template.
+- Remove the unreachable `days_and_times_listed` check in `pageBuilder.js`, since the parser now requires that field.
 - Update any upload page text or sample links so they point to the new format.
+
+### 6.5 Audit for unused functionality
+
+There look to be some columns like "notes" that are not used anywhere. Maybe this is just comments?
+
+Review the "guide.html" file. Not sure what this was doing or if it's really even necessary.
+
+### 6.6 Add option to hide icons row / inline badges
 
 ### 7. Port all AAS courses from other planning program
 
@@ -178,8 +186,3 @@ Alphebetize the courses list.
 - An Excel workbook template with per-sheet data validation. This is the likely next step for non-technical users, and the schema above maps directly onto one sheet per section.
 - An in-app editing form.
 - Cleaning up data (typos, normalizing semester order).
-
-## Open questions
-
-- Confirm the complete allowed lists for `preferred_modality`, `modalities_offered` and `course_type`. The lists in `format.md` only include values seen in the current data plus the badge types in `pageBuilder.js`.
-- Where should the user-facing format reference live permanently: in the repo, on the upload page, or both?

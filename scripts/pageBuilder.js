@@ -53,9 +53,6 @@ function buildPage() {
         setYearsValid(data.years_valid);
 
         const daysAndTimesListed = data.days_and_times_listed
-        if (!daysAndTimesListed === null) {
-            sendInputErrorAlert('"Days and Times Listed?" is missing');
-        }
         let maxBadgeLength = 0;
 
         for (const [yearKey, yearValue] of Object.entries(data)) {
