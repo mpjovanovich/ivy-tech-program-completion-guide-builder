@@ -6,7 +6,7 @@ An example output file is [`docs/example-output.pdf`](docs/example-output.pdf).
 
 ## How to use it
 
-1. **Open the app: <https://mpjovanovich.github.io/ivy-tech-program-completion-guide-builder/>**
+1. Open the app: <https://mpjovanovich.github.io/ivy-tech-program-completion-guide-builder/>
 2. Download [`docs/example-input.csv`](data/example-input.csv) and open it in Excel or Google Sheets.
 3. Edit it for your program (see below).
 4. Save or download it as **CSV**.
