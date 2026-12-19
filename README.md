@@ -74,7 +74,7 @@ year,term,code
 
 `code` must match a course in `[courses]`.
 
-**`[unscheduled]`**: optional list of courses students choose from. These print at the bottom of the guide as a selection bucket. The heading uses `unscheduled_credit_hours`, for example "Select 3 Credit Hours".
+**`[unscheduled]`**: optional list of courses students choose from. These print at the bottom of the guide as a selection bucket. The heading uses `unscheduled_credit_hours`, for example "Unscheduled: Select 3 Credit Hours".
 
 ```
 [unscheduled]

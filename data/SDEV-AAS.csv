@@ -7,7 +7,7 @@ program_track,Web Developer Track
 years_valid,2027-2028
 degree_description,Associate of Applied Science
 credit_hours,60
-unscheduled_credit_hours,6
+unscheduled_credit_hours,3
 limited_enrollment_after,
 days_and_times_listed,FALSE
 icons_listed,FALSE
@@ -72,22 +72,28 @@ year,term,code
 1,Fall 2,SVAD 150
 1,Fall 2,SDEV 140
 1,Fall 2,DBMS 110
+
 1,Spring 1,SDEV 153
 1,Spring 1,SDEV 143
 1,Spring 1,AAIT 110
 1,Spring 2,SDEV 255
 1,Spring 2,ENGL 111
+
 1,Summer,PSYC 101
 1,Summer,COMM 101
+
 2,Fall 1,SCIN 111
 2,Fall 1,SDEV 240
 2,Fall 2,SDEV 257
 2,Fall 2,MATH 135
+
 2,Spring 1,SDEV 243
+2,Spring 1,CPIN 269
 2,Spring 2,CPIN 279
 2,Spring 2,SDEV 265
 
 [unscheduled]
 code
-CPIN 269
+INFM 209
+SDEV 245
 SDEV 268
