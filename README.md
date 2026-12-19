@@ -2,17 +2,16 @@
 
 Turns a spreadsheet of courses into a printable program completion guide.
 
-**Open the app: <https://mpjovanovich.github.io/ivy-tech-program-completion-guide-builder/>**
+An example output file is [`docs/example-output.pdf`](docs/example-output.pdf).
 
 ## How to use it
 
-1. Download [`data/example.csv`](data/example.csv) and open it in Excel or Google Sheets.
-2. Edit it for your program (see below).
-3. Save or download it as **CSV**.
-4. Drop the file on the app, or click to choose it. If anything needs fixing, you'll see a list of every problem and the row it's on. Fix them and upload again.
-5. Click the printer button to print or save as PDF. Shorter guides shrink to fit one letter-size page. Once the scheduled and unscheduled courses together pass 26, the guide stays full size and continues on the next page. The PDF is named after the program.
-
-Your file stays on your computer. Nothing is uploaded to a server.
+1. **Open the app: <https://mpjovanovich.github.io/ivy-tech-program-completion-guide-builder/>**
+2. Download [`docs/example-input.csv`](data/example-input.csv) and open it in Excel or Google Sheets.
+3. Edit it for your program (see below).
+4. Save or download it as **CSV**.
+5. Drop the file on the app, or click to choose it. If anything needs fixing, you'll see a list of every problem and the row it's on. Fix them and upload again.
+6. Click the printer button to print or save as PDF. Shorter guides shrink to fit one letter-size page. Once the scheduled and unscheduled courses together pass 26, the guide stays full size and continues on the next page. The PDF is named after the program.
 
 ## What goes in the file
 
